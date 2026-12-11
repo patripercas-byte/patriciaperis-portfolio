@@ -234,6 +234,21 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
   .ix-next .t{font-family:var(--serif);font-size:28px;line-height:1.05;display:block}
 }
 
+/* índice de The Liaison como marcapáginas negro con el final bífido (solo escritorio) */
+@media (min-width:821px){
+  .ix-list{box-sizing:border-box;left:calc(62 * var(--u));top:calc(84 * var(--u));width:calc(325 * var(--u));
+    padding:calc(26 * var(--u)) calc(22 * var(--u)) calc(110 * var(--u));background:#141414;color:#f2f1ee;
+    clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 78 * var(--u)),0 100%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+  .ix-list .ix-item{color:rgba(242,241,238,.55);border-bottom-color:rgba(242,241,238,.32)}
+  .ix-list .ix-item:hover,.ix-list .ix-item[aria-current="true"]{color:#f2f1ee}
+  .ix-list .ix-item:hover span,.ix-list .ix-item[aria-current="true"] span{color:#141414}
+  .ix.picked .ix-list{opacity:1}
+  .ix.picked .ix-list .ix-item:not([aria-current="true"]){color:rgba(242,241,238,.4)}
+  .ix.picked .ix-list:hover .ix-item:not([aria-current="true"]){color:rgba(242,241,238,.55)}
+  .ix.picked .ix-list .ix-item:hover{color:#f2f1ee!important}
+}
+/* The Liaison: "el ejemplar terminado, en manos del lector" en negro con puntos blancos, como la portada */
+.f.manos{color:#f2f1ee;background:radial-gradient(circle,rgba(255,255,255,.26) 1.15px,transparent 1.6px) 6px 6px/ 26px 26px, url(img/paper-dark.jpg) center/cover no-repeat, #131312}
 /* ---------- making of ---------- */
 .mk{--u:calc(100cqw / 1400);padding-block:calc(100 * var(--u)) calc(60 * var(--u));padding-left:calc(144 * var(--u));padding-right:calc(110 * var(--u))}
 .mk-intro{display:grid;grid-template-columns:calc(330 * var(--u)) calc(420 * var(--u));gap:calc(40 * var(--u));margin-bottom:calc(50 * var(--u))}
@@ -853,7 +868,7 @@ try{if(home&&!sessionStorage.getItem('pp-pl')&&!matchMedia('(prefers-reduced-mot
       <div class="mk-nav"><button type="button" class="mk-b" data-d="-1" aria-label="Foto anterior">←</button><button type="button" class="mk-b" data-d="1" aria-label="Foto siguiente">→</button></div></div>
   </section>
 
-  <section class="f light" data-theme="light" style="--h:820" aria-label="Resultado final">
+  <section class="f manos" data-theme="dark" style="--h:820" aria-label="Resultado final">
     <h3 class="p lead" style="--x:144;--y:150;--w:190">El ejemplar terminado, en manos del lector.</h3>
     <video class="p" src="img/liaison-manos.mp4" poster="img/liaison-manos.jpg" autoplay muted loop playsinline aria-label="Manos que abren, hojean y tocan el ejemplar impreso de The Liaison" style="--x:355;--y:150;--w:930;height:auto;display:block"></video>
   </section>
