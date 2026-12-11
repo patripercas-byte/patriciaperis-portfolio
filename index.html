@@ -676,6 +676,31 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 [data-route="about"]{background:#fff}
 [data-route="about"] > .ab{background:#fff}
 </style>
+<!-- animación de carga: solo en la portada, una vez por visita -->
+<script>(function(){var d=document.documentElement,h=(location.hash||'').replace('#',''),home=['about','connect','edicion-limitada','the-liaison','zaha'].indexOf(h)<0;
+if(home)d.classList.add('dk');
+try{if(home&&!sessionStorage.getItem('pp-pl')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('pl-on')}catch(e){}})();</script>
+<link rel="stylesheet" href="preloader.css">
+<script src="preloader.js" defer></script>
+<style id="dark-home">
+/* modo oscuro solo en la portada (clase dk según la ruta): fondo de papel invertido con los puntitos en blanco */
+:root.dk{--paper:#131312;--ink:#f2f1ee;--mute:#9a9893;--cream:#1d1c1a;color-scheme:dark}
+:root.dk .paperbg{background:radial-gradient(circle,rgba(255,255,255,.26) 1.15px,transparent 1.6px) 6px 6px/ 26px 26px, url(img/paper-dark.jpg) center/cover no-repeat, var(--paper)}
+:root.dk .mult{mix-blend-mode:normal}
+/* texto subrayado en amarillo: en oscuro la letra va en negro y el amarillo cubre la letra entera para que se lea */
+:root.dk .nav a:hover,:root.dk .nav a:active,:root.dk .nav a[aria-current="page"],:root.dk .ix-item:hover span,:root.dk .ix-item:active span,:root.dk .ix-item[aria-current="true"] span,:root.dk .next:hover .big,:root.dk .next:active .big,:root.dk .ix-next:hover .t,:root.dk .ix-next:active .t,:root.dk .stage.hov .hlabel .ttl .hw,:root.dk .work:hover .cap .ttl,:root.dk .work:active .cap .ttl,:root.dk .ab-mail:hover,:root.dk .ab-mail:active,:root.dk .ab-cv:hover,:root.dk .ab-cv:active,:root.dk .ab-l a:hover,:root.dk .ab-l a:active{color:#141414!important;background-size:100% 1.08em!important;background-position:0 55%!important}
+:root.dk .mk-b:hover,:root.dk .mk-b:active{color:#141414}
+/* footer: fondo blanco y letra negra */
+#contact-sec{background:#fff!important;color:#141414!important}
+#contact-sec .copy{color:#141414;border-color:#141414}
+/* control del scroll en los proyectos: cada sección se encaja arriba al acercarse, y el título pequeño se aparta si choca con un texto */
+@media (min-width:821px){
+  html:not(.dk){scroll-snap-type:y mandatory}
+  .view:not([data-route="home"]) > *,#contact-sec{scroll-snap-align:start}
+}
+.mini{transition:opacity .25s}
+.mini.clash{opacity:0!important}
+</style>
 </head>
 <body>
 
@@ -1104,7 +1129,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
   </section>
 </main>
 
-  <footer class="ab dark site-foot" data-theme="dark" id="contact-sec" aria-label="Contact">
+  <footer class="ab dark site-foot" data-theme="white" id="contact-sec" aria-label="Contact">
     <div class="cat">Contact</div>
     <p class="ab-h"><a class="ab-mail" id="mail" href="mailto:patriciaperiscasan@gmail.com">patriciaperiscasan@gmail.com</a></p>
     <ul class="ab-l">
@@ -1132,6 +1157,7 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
   function show(){
     try{document.activeElement&&document.activeElement.blur();}catch(e){}
     route=routeFromHash();
+    document.documentElement.classList.toggle('dk',route==='home');
     views.forEach(v=>v.hidden=v.dataset.route!==route);
     current=views.find(v=>v.dataset.route===route);
     mini.innerHTML=current.dataset.mini||'';
@@ -1177,7 +1203,7 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
       if(r.top<=probe && r.bottom>probe){theme=s.dataset.theme;break;}
     }
     const dark=theme==='dark'||theme==='blue';
-    document.documentElement.style.setProperty('--hc',dark?'var(--white)':'var(--ink)');
+    document.documentElement.style.setProperty('--hc',dark?'var(--white)':theme==='white'?'#141414':'var(--ink)');
   }
 
   /* hover / focus states on the strip */
@@ -1753,5 +1779,22 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
 })();
 </script>
 
+<script>
+/* si el título pequeño fijo (p. ej. "The Liaison Issue 1") pisa un texto de la sección, se oculta mientras dure el choque */
+(function(){
+  const mini=document.getElementById('mini');if(!mini)return;let q=0;
+  function check(){q=0;
+    if(!mini.classList.contains('show')){mini.classList.remove('clash');return}
+    const m=mini.getBoundingClientRect(),pad=14,view=document.querySelector('.view:not([hidden])');let hit=false;
+    if(view)for(const el of view.querySelectorAll('h1,h2,h3,h4,p,.cat,.ttl,.disc,.txt,.lt,.small,.tname,figcaption,.cap,img,video')){
+      if(el.closest('.hero'))continue;
+      const r=el.getBoundingClientRect();if(!r.width||!r.height)continue;
+      if(r.left<m.right+pad&&r.right>m.left-pad&&r.top<m.bottom+pad&&r.bottom>m.top-pad){hit=true;break}}
+    mini.classList.toggle('clash',hit)}
+  const ask=()=>{if(!q)q=requestAnimationFrame(check)};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('hashchange',()=>setTimeout(ask,50));
+  new MutationObserver(ask).observe(mini,{attributes:true,attributeFilter:['class']});
+})();
+</script>
 </body>
 </html>
