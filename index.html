@@ -236,6 +236,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 }
 
 /* The Liaison: "el ejemplar terminado, en manos del lector" en negro con puntos blancos, como la portada */
+.f.manos .next{color:#f2f1ee}.f.manos .next:hover .big,.f.manos .next:active .big{color:#141414;background-size:100% .9em;background-position:0 62%}
 .f.manos{color:#f2f1ee;background:radial-gradient(circle,rgba(255,255,255,.26) 1.15px,transparent 1.6px) 6px 6px/ 26px 26px, url(img/paper-dark.jpg) center/cover no-repeat, #131312}
 /* ---------- making of ---------- */
 .mk{--u:calc(100cqw / 1400);padding-block:calc(100 * var(--u)) calc(60 * var(--u));padding-left:calc(144 * var(--u));padding-right:calc(110 * var(--u))}
@@ -861,7 +862,7 @@ try{if(home&&!sessionStorage.getItem('pp-pl')&&!matchMedia('(prefers-reduced-mot
     <video class="p" src="img/liaison-manos.mp4" poster="img/liaison-manos.jpg" autoplay muted loop playsinline aria-label="Manos que abren, hojean y tocan el ejemplar impreso de The Liaison" style="--x:355;--y:150;--w:930;height:auto;display:block"></video>
   </section>
 
-  <section class="f light" data-theme="light" style="--h:760">
+  <section class="f manos" data-theme="dark" style="--h:760">
     <a class="p next" href="#connect" style="--x:144;--y:150;--w:1110">
       <div class="lbl">Siguiente proyecto</div>
       <div class="big">Connect by <i>Chanel x AnOther</i></div>
