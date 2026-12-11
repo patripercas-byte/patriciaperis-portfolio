@@ -697,6 +697,9 @@ try{if(home&&!sessionStorage.getItem('pp-pl')&&!matchMedia('(prefers-reduced-mot
 /* footer: fondo blanco y letra negra */
 #contact-sec{background:#fff!important;color:#141414!important}
 #contact-sec .copy{color:#141414;border-color:#141414}
+/* en About el footer va en negro */
+:root.abr #contact-sec{background:#141414!important;color:#f2f1ee!important}
+:root.abr #contact-sec .copy{color:#f2f1ee;border-color:#f2f1ee}
 /* control del scroll en los proyectos: cada sección se encaja arriba al acercarse, y el título pequeño se aparta si choca con un texto */
 @media (min-width:821px){
   html:not(.dk){scroll-snap-type:y mandatory}
@@ -1162,6 +1165,7 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
     try{document.activeElement&&document.activeElement.blur();}catch(e){}
     route=routeFromHash();
     document.documentElement.classList.toggle('dk',route==='home');
+    document.documentElement.classList.toggle('abr',route==='about');{const cf=document.getElementById('contact-sec');if(cf)cf.dataset.theme=route==='about'?'dark':'white';}
     views.forEach(v=>v.hidden=v.dataset.route!==route);
     current=views.find(v=>v.dataset.route===route);
     mini.innerHTML=current.dataset.mini||'';
