@@ -1,6 +1,7 @@
 /* Animación de carga de la portada: cuaderno de espiral roja que pasa tiras con zooms de los proyectos.
    Toda la animación es una línea de tiempo calculada antes de empezar; cada fotograma se pinta desde el instante t.
-   Solo corre si el <head> ha puesto la clase pl-on (portada, primera vez en la visita, sin "reducir movimiento"). */
+   Solo corre si el <head> ha puesto la clase pl-on (portada, sin "reducir movimiento"); sale en cada carga.
+   En pantallas verticales (móvil) el cuaderno va en vertical: espiral horizontal, tiras en columnas y las páginas pasan hacia arriba. */
 (function(){
 const root=document.documentElement;
 if(!root.classList.contains('pl-on'))return;
@@ -17,10 +18,12 @@ ld.innerHTML='<div class="pl-half pl-l"></div><div class="pl-half pl-r"></div><d
 const hl=ld.children[0],hr=ld.children[1],fl=ld.children[2],spine=ld.children[3],grain=ld.children[4];
 const logo=document.createElement('div');logo.className='pl-logo';logo.setAttribute('aria-hidden','true');
 document.body.append(logo,ld);
+const V=innerHeight>innerWidth;ld.classList.toggle('pl-v',V);
 
 const coil=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 36'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='#6e080b'/><stop offset='.12' stop-color='#c8121a'/><stop offset='.3' stop-color='#ff3b33'/><stop offset='.38' stop-color='#ffd0c4'/><stop offset='.46' stop-color='#f0252a'/><stop offset='.75' stop-color='#c4111a'/><stop offset='.88' stop-color='#ff5a4a'/><stop offset='1' stop-color='#5a0507'/></linearGradient><linearGradient id='v' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#000' stop-opacity='.35'/><stop offset='.25' stop-color='#000' stop-opacity='0'/><stop offset='.8' stop-color='#000' stop-opacity='0'/><stop offset='1' stop-color='#000' stop-opacity='.45'/></linearGradient></defs><rect x='3' y='8' width='7' height='20' rx='2' fill='#0d0d0d' opacity='.8'/><rect x='34' y='8' width='7' height='20' rx='2' fill='#0d0d0d' opacity='.8'/><rect x='6' y='6' width='32' height='24' rx='3.5' fill='url(#g)'/><rect x='6' y='6' width='32' height='24' rx='3.5' fill='url(#v)'/><rect x='6.5' y='6.5' width='31' height='1.4' rx='.7' fill='#fff' opacity='.35'/></svg>`;
 const noise=`<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`;
 ld.style.setProperty('--pl-coil',`url("data:image/svg+xml,${encodeURIComponent(coil)}")`);
+ld.style.setProperty('--pl-coil-h',`url("data:image/svg+xml,${encodeURIComponent(coil.replace("viewBox='0 0 44 36'>","viewBox='0 0 36 44'><g transform='translate(36 0) rotate(90)'>").replace('</svg>','</g></svg>'))}")`);
 ld.style.setProperty('--pl-noise',`url("data:image/svg+xml,${encodeURIComponent(noise)}")`);
 if(!S.grain)grain.style.display='none';
 
@@ -43,10 +46,12 @@ function pick(not,ex){
 /* ---------- geometría: la imagen cubre la página entera y cada tira enseña su trozo ---------- */
 let rows=[],TL=null,T=0,LG=null;
 function geo(){
-  const pw=innerWidth/2,ph=innerHeight,s=Math.max(pw/IW,ph/IH),bw=IW*s,bh=IH*s;
+  const pw=V?innerWidth:innerWidth/2,ph=V?innerHeight/2:innerHeight,s=Math.max(pw/IW,ph/IH),bw=IW*s,bh=IH*s;
   ld.style.setProperty('--bw',bw+'px');ld.style.setProperty('--bh',bh+'px');
   ld.style.setProperty('--ox',(pw-bw)/2+'px');ld.style.setProperty('--oy',(ph-bh)/2+'px');
-  rows.forEach((r,i)=>{for(const el of [r.L,r.R,r.leaf]){el.style.setProperty('--rt',ph/S.rows*i+'px');el.style.setProperty('--rh',ph/S.rows+'px')}});
+  rows.forEach((r,i)=>{for(const el of [r.L,r.R,r.leaf]){
+    if(V){el.style.setProperty('--rt','0px');el.style.setProperty('--rh',ph+'px');el.style.setProperty('--rl',pw/S.rows*i+'px');el.style.setProperty('--rw',pw/S.rows+'px')}
+    else{el.style.setProperty('--rt',ph/S.rows*i+'px');el.style.setProperty('--rh',ph/S.rows+'px');el.style.setProperty('--rl','0px');el.style.setProperty('--rw','100%')}}});
   LG=null;if(TL)render(T);
 }
 for(let i=0;i<S.rows;i++){
@@ -95,7 +100,7 @@ function plan(){
 const setBg=(el,c,k,i)=>{if(c[k]!==i){c[k]=i;el.style.backgroundImage=i==null?'none':`url(${IMGS[i]})`}};
 const setV=(el,c,k,v)=>{if(c[k]!==v){c[k]=v;el.style.visibility=v?'visible':'hidden'}};
 function logoGeo(){
-  const W=innerWidth,H=innerHeight,big=Math.min(W*.5,720);
+  const W=innerWidth,H=innerHeight,big=Math.min(W*(V?.78:.5),720);
   logo.style.setProperty('--pl-lw',big+'px');
   // sitio real del logo (mismas fórmulas que .logo y .logo .mark, o su caja si ya está maquetado)
   let tx=Math.max(16,72*W/1400),ty=Math.max(14,34*W/1400),tw=Math.min(210,Math.max(104,150*W/1400));
@@ -114,7 +119,7 @@ function render(t){
     if(act){
       const p=ePage(cl((t-act.t)/act.d));
       setBg(row.leaf.children[0],c,'ff',act.from);setBg(row.leaf.children[1],c,'fb',act.toL);
-      row.leaf.style.transform=`rotateY(${-180*p}deg) translateZ(${16*Math.sin(Math.PI*p)}px)`;
+      row.leaf.style.transform=V?`rotateX(${180*p}deg) translateZ(${16*Math.sin(Math.PI*p)}px)`:`rotateY(${-180*p}deg) translateZ(${16*Math.sin(Math.PI*p)}px)`;
       row.leaf.children[2].style.opacity=(.28*Math.sin(Math.PI*p)).toFixed(3);
     }
   });
@@ -124,10 +129,10 @@ function render(t){
   grain.style.opacity=inLast?cl(1-(t-tl.lastStart)/tl.lastD):'';
   const pr=eRise(cl((t-tl.rise)/tl.riseD));
   root.style.setProperty('--plh',inLast?lerp(.14,1,pr).toFixed(3):'0');
-  // el cuadernillo se desliza a la izquierda
-  const ps=eSlide(cl((t-tl.slide)/tl.slideD)),dx=-(innerWidth/2+spine.offsetWidth+40)*ps;
-  const tr=ps?`translateX(${dx}px)`:'';hl.style.transform=fl.style.transform=tr;
-  spine.style.transform=`translateX(calc(-50% + ${dx}px))`;
+  // el cuadernillo se desliza a la izquierda (en móvil, hacia arriba)
+  const ps=eSlide(cl((t-tl.slide)/tl.slideD)),ax=V?'Y':'X',dx=-((V?innerHeight:innerWidth)/2+(V?spine.offsetHeight:spine.offsetWidth)+40)*ps;
+  const tr=ps?`translate${ax}(${dx}px)`:'';hl.style.transform=fl.style.transform=tr;
+  spine.style.transform=`translate${ax}(calc(-50% + ${dx}px))`;
   ld.style.visibility=ps>=1?'hidden':'';
   // logo: en el centro bajo las páginas y luego sube a su sitio
   if(!LG)LG=logoGeo();
@@ -139,7 +144,6 @@ function render(t){
 let done=false;
 function finish(){
   if(done)return;done=true;
-  try{sessionStorage.setItem('pp-pl','1')}catch(e){}
   root.classList.remove('pl-on');root.style.removeProperty('--plh');
   ld.remove();logo.remove();removeEventListener('resize',geo);
 }

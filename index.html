@@ -680,10 +680,10 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 [data-route="about"]{background:#fff}
 [data-route="about"] > .ab{background:#fff}
 </style>
-<!-- animación de carga: solo en la portada, una vez por visita -->
+<!-- animación de carga: cada vez que se carga la portada -->
 <script>(function(){var d=document.documentElement,h=(location.hash||'').replace('#',''),home=['about','connect','edicion-limitada','the-liaison','zaha'].indexOf(h)<0;
 if(home)d.classList.add('dk');
-try{if(home&&!sessionStorage.getItem('pp-pl')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('pl-on')}catch(e){}})();</script>
+try{if(home&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('pl-on')}catch(e){}})();</script>
 <link rel="stylesheet" href="preloader.css">
 <script src="preloader.js" defer></script>
 <style id="dark-home">
