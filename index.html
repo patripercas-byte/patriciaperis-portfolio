@@ -128,6 +128,11 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 
 .view.wait{opacity:0}
 .view{transition:opacity .25s}
+/* vuelta a la portada (logo / Work): la portada aparece en fundido sobre la página de la que vienes, sin salto */
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:vtIn .7s cubic-bezier(.25,.1,.25,1) both;mix-blend-mode:normal}
+@keyframes vtIn{from{opacity:0}}
+html.vt-fade body{opacity:0;transition:opacity .28s ease}
 @keyframes rise{from{transform:translateY(40px)}to{transform:none}}
 
 .copy{font:inherit;color:inherit;background:none;border:1px solid currentColor;border-radius:999px;padding:.35em .9em;cursor:pointer;font-size:calc(13 * var(--u))}
@@ -1782,6 +1787,16 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
   addEventListener('resize',()=>{layout();onScroll();});
   mq.addEventListener('change',()=>{layout();onScroll();});
   addEventListener('hashchange',show);
+  /* volver a la portada desde cualquier sección: en vez de cambiar de golpe (y del salto arriba que hace href="#"), la portada entra en fundido */
+  document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>{
+    if(route==='home'||e.metaKey||e.ctrlKey||e.shiftKey||e.button) return;
+    e.preventDefault();
+    const go=()=>{ history.pushState(null,'',location.pathname+location.search); show(); };
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
+    if(document.startViewTransition){ document.startViewTransition(go); return; }
+    const d=document.documentElement; d.classList.add('vt-fade');
+    setTimeout(()=>{ go(); requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.remove('vt-fade'))); },280);
+  }));
   addEventListener('load',()=>{layout();onScroll();});
   show();
 })();
