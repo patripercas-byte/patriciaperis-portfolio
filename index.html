@@ -621,9 +621,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .dvp:fullscreen{width:100%;height:100%;aspect-ratio:auto}
 .dvp:fullscreen video{object-fit:contain}
 @media (max-width:820px){.f > .dvp{position:relative!important;left:auto!important;top:auto!important;width:100vw!important;max-width:none;margin:0 calc(-1 * max(16px, env(safe-area-inset-left,0px)))}}
-.next.sep::before{content:"";display:block;width:min(40%, 520px);height:2px;background:radial-gradient(circle, #f2f0ea 0.9px, transparent 1.1px) 0 50% / 7px 2px space no-repeat;opacity:.9;margin-bottom:calc(64 * var(--u))}
 @media (max-width:820px){
-  .next.sep::before{width:42%;margin-bottom:44px}
   /* la pregunta arriba del fondo negro, con aire */
   .view > .f.vtop{justify-content:flex-start;padding-top:112px}
 }
@@ -1621,14 +1619,6 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
     w.addEventListener('pointermove',poke); w.addEventListener('touchstart',poke,{passive:true});
     /* se detiene si sale de pantalla o se cambia de proyecto */
     new IntersectionObserver(es=>{ if(!es[0].isIntersecting && !v.paused && !document.fullscreenElement) v.pause(); },{threshold:.1}).observe(w);
-  })();
-  /* si el proyecto acaba en negro, una rayita blanca separa el "Siguiente proyecto" */
-  (function(){
-    const nx=[...document.querySelectorAll('a.next')];
-    function upd(){ nx.forEach(a=>{ let p=a.closest('section').previousElementSibling; while(p && !p.offsetHeight) p=p.previousElementSibling;
-      const dark=p && p.dataset.theme==='dark';
-      a.classList.toggle('sep', !!dark); }); }
-    upd(); addEventListener('resize',upd); addEventListener('hashchange',()=>setTimeout(upd,100));
   })();
   /* vectores de Zaha: se encienden en fila cuando la lámina entra en pantalla */
   (function(){ const v=document.getElementById('vg'); if(!v) return;
