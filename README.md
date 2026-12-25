@@ -5,7 +5,7 @@ Portfolio de Patricia Peris: diseño editorial, dirección de arte, tipografía 
 La portada se divide en tres apartados (cada uno con su enlace):
 
 - `#design`: *The Liaison* Issue 1, Connect by Chanel x AnOther y Zaha
-- `#advertising`: Super Glue y Duolingo
+- `#advertising`: Super Glue, Jägermeister y Duolingo
 - `#photography`: Edición Limitada
 
 El apartado de cada proyecto se cambia en el atributo `data-sec` de su tarjeta de la portada, en `index.html`.
