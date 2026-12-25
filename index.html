@@ -1464,6 +1464,10 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
       [...f.children].forEach(c=>{const q=c.getBoundingClientRect(); if(!q.height) return; t=Math.min(t,q.top-r.top); b=Math.max(b,q.bottom-r.top);});
       if(b<=0) return;
       let dy=Math.max(0,t/u-80), h=Math.min(r.height/u-dy, b/u-dy+64);
+      /* ninguna sección se queda corta: crece hasta la pantalla completa con el contenido centrado; «Siguiente proyecto» la completa junto con el pie */
+      const nx=f.querySelector(':scope > .next'), foot=nx&&f===current.lastElementChild?document.getElementById('contact-sec').offsetHeight:0;
+      const Hf=(innerHeight-foot)/u, ct=(b-t)/u, top=Math.max(70,innerHeight*.08)/u;
+      if(h<Hf){ h=Hf; if(t/u>=40) dy=t/u-Math.max(0,top+(Hf-top-ct)/2); }
       f.style.setProperty('--dy',dy.toFixed(1)); f.style.setProperty('--h2',h.toFixed(1));
     });
   }
