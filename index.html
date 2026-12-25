@@ -76,12 +76,10 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .home{position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .track{position:absolute;left:0;top:0;height:100%;display:flex;gap:calc(55 * 100vw / 1400);will-change:transform}
-.work{position:relative;flex:none;width:var(--w);height:100%;align-self:stretch;transition:opacity .45s;text-decoration:none}
+.work{position:relative;flex:none;width:var(--w);height:100%;align-self:stretch;text-decoration:none}
 .work .wi{display:block;position:relative;transform:translateY(var(--top));transition:transform .55s cubic-bezier(.33,0,.2,1)}
 .work img{width:100%;height:auto;box-shadow:0 1px 0 rgba(0,0,0,.04)}
-.stage.hov .work{opacity:.22}
-.stage.hov .work.on{opacity:1}
-.stage.hov .work.on .wi{transform:translateY(16.5vh)}
+.stage.hov .work.on .wi{transform:translateY(var(--up,16.5vh))}
 .work .cap{display:none}
 .hlabel{position:absolute;left:calc(144 * 100vw / 1400);top:17.5vh;z-index:3;width:calc(200 * 100vw / 1400);pointer-events:none;opacity:0;transition:opacity .35s}
 .stage.hov .hlabel{opacity:1}
@@ -144,7 +142,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
   .home{height:auto!important}
   .stage{position:static;height:auto;overflow:visible;padding:96px max(16px, env(safe-area-inset-right,0px)) 48px max(16px, env(safe-area-inset-left,0px))}
   .track{position:static;flex-direction:column;gap:56px;transform:none!important}
-  .work{width:100%!important;height:auto;opacity:1!important}
+  .work{width:100%!important;height:auto}
   .work .wi{transform:none!important}
   .work .cap{display:block;margin-top:14px}
   .work .cap .ttl{font-size:30px;margin:10px 0}
@@ -493,11 +491,13 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .mk-b:hover,.mk-b:active{background:#fff200;border-color:#fff200}
 @media (max-width:820px){.mk-track{gap:10px;margin-right:calc(-1 * max(16px, env(safe-area-inset-right,0px)))}.mk-track img{height:52vh}}
 
-.work .wi img{display:block;transition:opacity .35s}
+/* apagadas con filtro y no con opacidad: la imagen sigue opaca y no se ven los puntos del fondo */
+.work .wi img{display:block;filter:saturate(1) brightness(1);transition:filter .4s}
+.stage.hov .work .wi img{filter:saturate(.4) brightness(.22)}
 .work .vp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--serif);font-size:clamp(18px, calc(26 * 100vw / 1400), 34px);color:#141414;background:#fff200;padding:.08em .35em;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
-.stage.hov .work.on .wi img{opacity:.55}
+.stage.hov .work.on .wi img{filter:saturate(.55) brightness(.55)}
 .stage.hov .work.on .vp{opacity:1}
-@media (max-width:820px){.work .vp{opacity:1;top:auto;bottom:12px;left:12px;transform:none;font-size:18px}.work .wi img{opacity:1!important}}
+@media (max-width:820px){.work .vp{opacity:1;top:auto;bottom:12px;left:12px;transform:none;font-size:18px}.work .wi img{filter:none!important}}
 .hzc{height:calc(var(--ch) * var(--u));overflow:hidden}
 .hz-in{position:relative}
 @media (max-width:820px){.hzc{height:min(110vw,560px)}}
@@ -885,7 +885,7 @@ try{if(home&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList
           <span class="wi"><img src="img/superglue-zapato.jpg" alt="Cartel de la campaña Pega y presume con un zapato rojo pegado" width="1414" height="2000"><span class="vp" aria-hidden="true">Ver proyecto →</span></span>
           <span class="cap"><span class="cat">Campaña de publicidad</span><span class="ttl">Super Glue <i>Pega y presume</i></span><span class="disc">Dirección de Arte / Gráficas de campaña</span></span>
         </a>
-        <a class="work" href="#jagermeister" data-sec="advertising" style="--w:calc(700 * 100vw / 1400);--top:46vh"
+        <a class="work" href="#jagermeister" data-sec="advertising" style="--w:calc(700 * 100vw / 1400);--top:46vh;--up:30vh"
            data-cat="Campaña de publicidad" data-ttl="Jägermeister<i>Ponle cuernos</i><i>a la Navidad</i>" data-disc="Estrategia / Concepto / Gráficas de campaña">
           <span class="wi"><img src="img/jagermeister-papanoel.jpg" loading="lazy" alt="Papá Noel brinda en una fiesta mientras una chica le pone los cuernos con la mano; una etiqueta verde dice Ponle cuernos a la Navidad" width="1920" height="985"><span class="vp" aria-hidden="true">Ver proyecto →</span></span>
           <span class="cap"><span class="cat">Campaña de publicidad</span><span class="ttl">Jägermeister <i>Ponle cuernos a la Navidad</i></span><span class="disc">Estrategia / Concepto / Gráficas de campaña</span></span>
@@ -1854,7 +1854,7 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
     for(const w of works){
       if(w.hidden) continue;
       const r=w.getBoundingClientRect(); if(x<r.left||x>r.right) continue;
-      const img=w.querySelector('img'), h=img.offsetHeight, rest=parseFloat(w.style.getPropertyValue('--top'))*vh, up=16.5*vh;
+      const img=w.querySelector('img'), h=img.offsetHeight, rest=parseFloat(w.style.getPropertyValue('--top'))*vh, up=(parseFloat(w.style.getPropertyValue('--up'))||16.5)*vh;
       const top=r.top+Math.min(rest,up), bot=r.top+Math.max(rest,up)+h;
       if(y>=top&&y<=bot) return w;
     }
@@ -1870,7 +1870,7 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
       if(mq.matches) return;
       if(coarse.matches && curW!==w){ e.preventDefault(); setOn(w); }
       else if(!coarse.matches && hit(e.clientX,e.clientY)!==w){ e.preventDefault(); return; }
-      const im=w.querySelector('img'); window.__flip={r:im.getBoundingClientRect(),src:im.currentSrc||im.src,op:parseFloat(getComputedStyle(im).opacity)||1};
+      const im=w.querySelector('img'); window.__flip={r:im.getBoundingClientRect(),src:im.currentSrc||im.src,fl:getComputedStyle(im).filter};
     });
     w.addEventListener('focus',()=>{
       if(mq.matches) return; setOn(w);
@@ -2055,12 +2055,12 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
     requestAnimationFrame(()=>{
       const t=hero.getBoundingClientRect();
       const c=document.createElement('img'); c.src=f.src; c.alt=''; c.setAttribute('aria-hidden','true');
-      Object.assign(c.style,{position:'fixed',left:f.r.left+'px',top:f.r.top+'px',width:f.r.width+'px',height:f.r.height+'px',margin:0,zIndex:45,pointerEvents:'none',opacity:f.op,transformOrigin:'0 0',willChange:'transform,opacity'});
+      Object.assign(c.style,{position:'fixed',left:f.r.left+'px',top:f.r.top+'px',width:f.r.width+'px',height:f.r.height+'px',margin:0,zIndex:45,pointerEvents:'none',filter:f.fl,transformOrigin:'0 0',willChange:'transform,filter'});
       document.body.appendChild(c);
       const sx=t.width/f.r.width, sy=t.height/f.r.height;
       const done=()=>{hero.style.visibility='';c.remove();current.classList.remove('flipping');};
       if(c.animate){
-        const a=c.animate([{transform:'translate(0,0) scale(1,1)',opacity:f.op},{transform:`translate(${t.left-f.r.left}px,${t.top-f.r.top}px) scale(${sx},${sy})`,opacity:1}],{duration:620,easing:'cubic-bezier(.33,0,.2,1)',fill:'forwards'});
+        const a=c.animate([{transform:'translate(0,0) scale(1,1)',filter:f.fl},{transform:`translate(${t.left-f.r.left}px,${t.top-f.r.top}px) scale(${sx},${sy})`,filter:'saturate(1) brightness(1)'}],{duration:620,easing:'cubic-bezier(.33,0,.2,1)',fill:'forwards'});
         a.onfinish=done; setTimeout(done,900);
       } else done();
     });
