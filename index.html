@@ -703,6 +703,36 @@ try{if(home&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList
   html:not(.dk){scroll-snap-type:y mandatory}
   .view:not([data-route="home"]) > *,#contact-sec{scroll-snap-align:start}
 }
+/* pop-up de contacto (se abre desde Contact en la cabecera) */
+.ct{width:min(780px, calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;overflow:auto;overscroll-behavior:contain;color:#141414;color-scheme:light;background:#f6f5f2}
+.ct::backdrop{background:rgba(10,10,10,.62)}
+.ct[open]{animation:ct-in .38s cubic-bezier(.2,.7,.2,1)}
+.ct[open]::backdrop{animation:ct-bg .3s ease-out}
+@keyframes ct-in{from{opacity:0;transform:translateY(28px)}}
+@keyframes ct-bg{from{opacity:0}}
+.ct-in{padding:clamp(20px,3.4vw,36px)}
+.ct-top{display:flex;justify-content:space-between;align-items:center}
+.ct button{font:inherit;color:inherit;cursor:pointer}
+.ct-x{background:none;border:0;padding:12px;margin:-12px;line-height:0}
+.ct-x svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.4;fill:none;transition:transform .25s}
+.ct-x:hover svg{transform:rotate(90deg)}
+.ct-h{font-family:var(--serif);font-weight:400;font-size:clamp(50px,10.4vw,104px);line-height:.94;letter-spacing:-.02em;margin:clamp(36px,6vw,60px) 0 0}
+.ct-h i{background:linear-gradient(#fff200,#fff200) 0 72%/100% .5em no-repeat;padding-right:.06em}
+.ct-p{font-size:16px;line-height:1.45;max-width:36em;margin:22px 0 0}
+.ct-b{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 clamp(34px,5vw,52px)}
+.ct-b > *{border:1px solid #141414;border-radius:999px;padding:14px 24px;font-size:16px;line-height:1.2;text-decoration:none;transition:background .2s,color .2s}
+.ct-b .ct-send{background:#141414;color:#f6f5f2}
+.ct-b .ct-send:hover,.ct-b .ct-send:active{background:#fff200;color:#141414}
+.ct-b .ct-copy{background:none;font-size:16px;min-width:9.6em}
+.ct-b .ct-copy:hover,.ct-b .ct-copy:active{background:#141414;color:#f6f5f2}
+.ct-l{list-style:none;margin:0;padding:20px 0 0;border-top:1px solid #141414;display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;font-size:16px}
+.ct-l li{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.ct-l span{font-size:12px;text-transform:uppercase;letter-spacing:.02em;color:#63625f}
+.ct-l a{text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(#fff200,#fff200) 0 62%/0% .8em no-repeat;transition:background-size .22s}
+.ct-l a:hover,.ct-l a:active{background-size:100% .8em}
+.ct button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media (max-width:520px){.ct-l{grid-template-columns:1fr;gap:14px}.ct-b > *{flex:1 1 100%;text-align:center}}
+@media (prefers-reduced-motion:reduce){.ct[open],.ct[open]::backdrop{animation:none}.ct-x svg{transition:none}}
 .mini{transition:opacity .25s}
 .mini.clash{opacity:0!important}
 </style>
@@ -717,7 +747,7 @@ try{if(home&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList
   <nav class="nav" aria-label="Principal">
     <a href="#" data-nav="work">Work</a>
     <a href="#about" data-nav="about">About</a>
-    <span class="nav-r"><span class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true" lang="es">ES</button><span class="sl" aria-hidden="true">/</span><button type="button" data-l="en" aria-pressed="false" lang="en">EN</button></span><a href="#contact" data-nav="contact" id="navContact">Contact</a></span>
+    <span class="nav-r"><span class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true" lang="es">ES</button><span class="sl" aria-hidden="true">/</span><button type="button" data-l="en" aria-pressed="false" lang="en">EN</button></span><a href="#contact" data-nav="contact" id="navContact" aria-haspopup="dialog">Contact</a></span>
   </nav>
 </header>
 <div class="mini" id="mini" aria-hidden="true"></div>
@@ -1144,6 +1174,22 @@ try{if(home&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList
       <li><span>Email</span><button class="copy" id="copy" type="button">Copiar email</button></li>
     </ul>
   </footer>
+
+<!-- pop-up de contacto: los textos en español e inglés están en CT, en el script -->
+<dialog class="ct" id="ct" aria-labelledby="ctH">
+  <div class="ct-in">
+    <div class="ct-top"><div class="cat">Contact</div><button class="ct-x" id="ctX" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l16 16M18 2L2 18"/></svg></button></div>
+    <h2 class="ct-h" id="ctH"></h2>
+    <p class="ct-p" id="ctP"></p>
+    <div class="ct-b"><a class="ct-send" id="ctSend" href="mailto:patriciaperiscasan@gmail.com" autofocus></a><button class="ct-copy" id="ctCopy" type="button" aria-live="polite"></button></div>
+    <ul class="ct-l">
+      <li><span>Email</span><a href="mailto:patriciaperiscasan@gmail.com">patriciaperiscasan@gmail.com</a></li>
+      <li><span id="ctTel"></span><a href="tel:+34682770443">+34 682 770 443</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/patricia-peris-casa%C3%B1" target="_blank" rel="noopener">patricia-peris-casañ</a></li>
+      <li><span>Instagram</span><a href="https://www.instagram.com/patriciaperis.d/" target="_blank" rel="noopener">@patriciaperis.d</a></li>
+    </ul>
+  </div>
+</dialog>
 
 <script>
 const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <i>The Revenge of Analog</i> (2016). It opens the theory section <i>On Giants’ Shoulders</i>, with a cover in the magazine’s signature blue and signatures with hand-torn edges. The commentary is laid out over scanned pages of <i>Aprende Fotografía</i> (Ediciones Daimon, 1973), a darkroom manual that isn’t original material: the text fills the gaps the book leaves and the fades of the scan are kept, as if it were a book found at a second-hand market. It is the only article without notes, because it sets out the thesis of the issue: first it is stated, then it is discussed.", "An essay by Guillermo Pasagali, who at twenty explains why he switches between analogue and digital photography. Text and photographs are the author’s own. The duality carries over to the paper: it is the only article that alternates 135 g matt coated stock, smooth and vividly coloured like digital, with 120 g natural white Conqueror, which stands for analogue. The title spread flips its two halves, each with an image from its medium, and takes its cue from a film strip running full bleed across the page. The photos change scale, repeat or tilt to convey movement, and each one notes the camera and, if analogue, the film.", "A photo essay by Cristina Ramos on slowness and small details. The pages of her zine, lent by the author, are reproduced without touching their margins or white space, because those decisions are part of her work. The text is printed on sheets of tracing paper laid over the photographs: sometimes it fills the gaps the author left and sometimes it runs full bleed from top to bottom. The essay builds sheet by sheet as the pages turn, and asks of the reader what the text proposes: to stop and look slowly.", "<i>The Revival of Handicraft</i> (1888) by William Morris is a public-domain text and the longest in the magazine. It opens the <i>On Crafts</i> section with a cover that follows the codes of <i>On Giants’ Shoulders</i>: three images of a craftswoman at different moments of the same gesture. The inside photographs are original, shot for this issue at El Rastro with Olympus Pen and Pentax cameras: ceramics, textiles, records and cameras, objects with a history. Each print leaves two vertical images side by side, and they have not been separated. Columns of 45 to 55 characters, paragraphs at a larger size that break the rhythm, and gaps for the notes, on 120 g grey laid paper.", "An original interview by Patricia Peris with Peter Duffin and Samuel Larson, who print letterpress from their workshop in Valencia. Each of the three voices has its own space on the page, so the eye jumps from side to side depending on who is speaking, as in a real conversation, and the gaps each voice leaves make room for the notes. In the background are real proofs from Sam and Peter’s projects, with the stains and imperfections of the ink. This is where the issue’s first pull quote appears, in Perle, spread across two pages. The 90 g Cloud paper, lighter and pinkish in tone, marks the change of section by touch as well.", "The first issue’s nod to its sponsor: an original look at the finalists of the LOEWE Foundation Craft Prize, written as one more essay rather than as advertising. The Loewe anagram was hand-painted in blue with a stencil, ink and brush, and it opens and closes the article; at the end it overlaps the penultimate paragraph and moves to the background in the last, creating two planes. The photographs, including a historical image of the workshop, come from Loewe’s official website, courtesy of the brand. The paper moves from the Cloud of the previous interview to 120 g Curious Touch Chantilly, soft and with a sheen that brings the brand’s own sense of luxury.", "An original interview with the philosopher Carlos Javier González Serrano, built around his book <i>Una filosofía de la resistencia</i>. It introduces the theoretical framework of <i>On Lifestyle</i>, and its cover is the cover of a booklet laid out and made by hand just for this interview. Each answer is set to fit one spread of the booklet, which is scanned and placed on the page with room for the question and the notes. When an answer needed more space, a piece of paper was added, so the text physically sticks out. It closes with a quote by María Zambrano chosen by the interviewee himself. 100 g natural white laid paper.", "An original interview with Albert Beltrán, co-founder of Balance Phone, a phone with limited features designed to fight phone addiction. It is the magazine’s most experimental layout: you have to turn it and flip the pages from bottom to top, like a finger scrolling a social feed. The body text is large and constant, runs full bleed without pause, and the notes follow the same direction in the left margin. Between the pages are A3 acetate sheets with original images: recordings of a real scroll scanned in motion, leaving cut-off fragments of everything consumed in that moment.", "An article by Casilda García about Origen, a sensory trail she designed in the Bujaruelo valley, in the Aragonese Pyrenees, to bring out nature’s effect on our human side. Text and images are lent by the author. It begins with a conventional structure, the standfirst as the largest text and photographs breaking into the text. The twist comes at the end: a full-bleed landscape with a smaller spread on top, like the inside of a book, recreating the tunnel in her project, the stretch that shuts off the senses to open them all at once. It is printed on a South Korean paper with real pieces of twigs and flowers.", "Original text by Patricia Peris based on Olivier Zahm’s editor’s letter in issue 44 of <i>Purple</i>, devoted to analogue. It is the last text of <i>On Giants’ Shoulders</i> and opens the <i>On Print</i> section. Since Zahm defends paper as a form of resistance, the main device is to leave rectangles of white paper, on the cover and inside, which the text wraps around and the notes frame. The black-and-white photographs are original and fit those same measurements. The pull quotes mix cyan, magenta and yellow between the lines, simulating a CMYK overprint.", "An original interview with Sofía Ostoic, creator of Mail Club, a subscription whose members receive printed matter: letters, recipes, notes or stickers. The answers are illustrated with real, already written postcards, bought at a flea market and from different countries and languages. The front goes on the page and the back is printed on tracing paper between question and answer: turning it reveals at once what Sofía replies and what a stranger once wrote. The handwriting of those senders adds another hand to a magazine built on handwritten notes. 100 g natural white laid paper.", "An essay by Guillermo Pasagali on the survival of print in Japan, a country that prides itself on technological innovation, and the magazine’s closing piece. The text is set into pages of Japanese magazines from the eighties, which aren’t original material: their graphics, image treatment and glyphs provide the visual context. Behind each text box a white background of the same shape is created, so it can be read without covering the image. The notes appear inside the boxes and on the magazines themselves, like a scrapbook, and the issue ends with pages that look assembled by hand."];
@@ -1722,8 +1768,33 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
       t.scrollTo({left,behavior:'smooth'});
     },3000);
   })();
-  /* Contact: scroll to the footer on any page */
-  document.getElementById('navContact').addEventListener('click',e=>{ e.preventDefault(); document.getElementById('contact-sec').scrollIntoView({behavior:'smooth'}); });
+  /* Contact: abre el pop-up en cualquier página */
+  (function(){
+    const CT={
+      es:{h:'Trabajemos <i>juntos</i>',p:'Si tienes un proyecto, una propuesta o una idea, escríbeme y lo hablamos.',send:'Mandar un email',copy:'Copiar email',ok:'Copiado',tel:'Teléfono',x:'Cerrar',sub:'Trabajemos juntos'},
+      en:{h:'Let’s work <i>together</i>',p:'If you have a project, a proposal or an idea, write to me and let’s talk.',send:'Send an email',copy:'Copy email',ok:'Copied',tel:'Phone',x:'Close',sub:'Let’s work together'}
+    };
+    const $=id=>document.getElementById(id), d=$('ct'), mail='patriciaperiscasan@gmail.com';
+    let c=CT.es, tm=0;
+    function open(){
+      c=CT[window.__lang]||CT.es; clearTimeout(tm);
+      $('ctH').innerHTML=c.h; $('ctP').textContent=c.p; $('ctSend').textContent=c.send; $('ctCopy').textContent=c.copy; $('ctTel').textContent=c.tel;
+      $('ctX').setAttribute('aria-label',c.x); $('ctSend').href='mailto:'+mail+'?subject='+encodeURIComponent(c.sub);
+      /* la página de detrás no se mueve; el relleno compensa el ancho de la barra de scroll */
+      document.body.style.paddingRight=(innerWidth-document.documentElement.clientWidth)+'px'; document.body.style.overflow='hidden';
+      d.showModal(); d.scrollTop=0;
+    }
+    $('navContact').addEventListener('click',e=>{ e.preventDefault(); if(!d.open) open(); });
+    $('ctX').addEventListener('click',()=>d.close());
+    d.addEventListener('click',e=>{ if(e.target===d) d.close(); });
+    d.addEventListener('close',()=>{ document.body.style.overflow=''; document.body.style.paddingRight=''; });
+    addEventListener('hashchange',()=>{ if(d.open) d.close(); });
+    $('ctCopy').addEventListener('click',()=>{
+      const done=()=>{ $('ctCopy').textContent=c.ok; clearTimeout(tm); tm=setTimeout(()=>{$('ctCopy').textContent=c.copy;},1600); };
+      const sel=()=>{ const r=document.createRange(); r.selectNodeContents(d.querySelector('.ct-l a')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); };
+      try{ navigator.clipboard.writeText(mail).then(done,sel); }catch(e){ sel(); }
+    });
+  })();
   const copy=document.getElementById('copy');
   copy.addEventListener('click',()=>{
     const t='patriciaperiscasan@gmail.com';
