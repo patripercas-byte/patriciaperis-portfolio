@@ -1717,17 +1717,18 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
       let i=li.findIndex(l=>l.offsetLeft-t.offsetLeft>=x-4); if(i<0) i=0;
       const n=Math.max(0,Math.min(li.length-1,i+d)); t.scrollTo({left:li[n].offsetLeft-t.offsetLeft,behavior:'smooth'});
     }));
-    /* pasa solo cada 3 s; se pausa si la persona lo toca, usa las flechas, tiene el cursor encima o no está en pantalla */
-    let vis=false, hold=0, hov=false;
-    t.addEventListener('mouseenter',()=>{hov=true;}); t.addEventListener('mouseleave',()=>{hov=false;});
+    /* pasa solo cada 3 s, también con el cursor encima; espera 6 s si la persona lo toca, lo desplaza en horizontal o usa las flechas, y se para fuera de pantalla */
+    let vis=false, hold=0;
     document.querySelectorAll('.mk-b').forEach(x=>x.addEventListener('click',()=>{hold=Date.now()+6000;}));
     new IntersectionObserver(es=>{vis=es[0].isIntersecting;},{threshold:.4}).observe(t);
-    ['touchstart','pointerdown','wheel'].forEach(ev=>t.addEventListener(ev,()=>{hold=Date.now()+6000;},{passive:true}));
+    ['touchstart','pointerdown'].forEach(ev=>t.addEventListener(ev,()=>{hold=Date.now()+6000;},{passive:true}));
+    t.addEventListener('wheel',e=>{ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)) hold=Date.now()+6000; },{passive:true});
     setInterval(()=>{
-      if(!vis||Date.now()<hold||hov||document.hidden) return;
+      if(!vis||Date.now()<hold||document.hidden) return;
       const li=[...t.children], x=t.scrollLeft, end=t.scrollWidth-t.clientWidth;
       let i=0; li.forEach((l,j)=>{ if(Math.abs(l.offsetLeft-t.offsetLeft-x)<Math.abs(li[i].offsetLeft-t.offsetLeft-x)) i=j; });
-      const left = (x>=end-4||i>=li.length-1) ? 0 : li[Math.min(li.length-1,i+1)].offsetLeft-t.offsetLeft;
+      let left = (x>=end-4||i>=li.length-1) ? 0 : li[i+1].offsetLeft-t.offsetLeft;
+      if(end-left<120) left=end; /* sin un último paso de pocos píxeles */
       t.scrollTo({left,behavior:'smooth'});
     },3000);
   })();
