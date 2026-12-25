@@ -265,7 +265,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
   .mk-grid .mk-c9{grid-column:1!important}
 }
   @media (max-width:820px){.view > section:first-child{padding-top:96px!important}}
-.f video[src*='connect-logo']{aspect-ratio:1600/450}.f video[src*='connect-hojas']{aspect-ratio:1080/1300}.f video[src*='liaison-spreads']{aspect-ratio:1600/1096}.f video[src*='liaison-manos']{aspect-ratio:1800/1200}
+.f video[src*='connect-logo']{aspect-ratio:1600/450}.f video[src*='connect-hojas']{aspect-ratio:1080/1300}.f video[src*='liaison-manos']{aspect-ratio:1800/1200}
 
 /* same project label on home and project page */
 .hlabel,.plabel{width:calc(160 * 100vw / 1400)!important;font-size:16px;line-height:normal;letter-spacing:normal}
@@ -788,7 +788,7 @@ try{if(home&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList
   </section>
 
   <section class="f light vh" data-theme="light" style="--h:905">
-    <video class="p" src="img/liaison-spreads.mp4" poster="img/liaison-spreads.jpg" autoplay muted loop playsinline aria-label="Sucesión de los spreads de The Liaison con anotaciones a mano" style="--x:155;--y:265;--w:735;height:auto;display:block"></video>
+    <img class="p" data-anim loading="lazy" src="img/liaison-spreads-1600.webp" srcset="img/liaison-spreads-1000.webp 1000w, img/liaison-spreads-1600.webp 1600w" sizes="(max-width:820px) 33vw, 53vw" width="1600" height="1096" decoding="async" alt="Sucesión de los spreads de The Liaison con anotaciones a mano" style="--x:155;--y:265;--w:735;height:auto;display:block;background:url(img/liaison-spreads.jpg) 0 0/100% 100%">
     <div class="p txt tight" style="--x:935;--y:268;--w:380;--fs:17.5"><p>The Liaison es una revista impresa independiente, de carácter cultural e intelectual. Cada número explora un único tema desde varias disciplinas (literatura, arte, fotografía, filosofía, ciencia y cultura) y apuesta por la lectura activa.</p><p>A lo largo de sus páginas aparecen anotaciones manuscritas y anónimas de lectores de la Generación Z, que recuperan la tradición de escribir en los márgenes como forma de pensar con el texto. Así, la revista se plantea no solo como un objeto para leer, sino como un espacio de diálogo.</p></div>
   </section>
 
@@ -1390,7 +1390,7 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
       return; }
     if(mq.matches||v.dataset.route==='home'){fit();v.classList.add('ready');return;}
     v.classList.add('wait');
-    const media=[...v.querySelectorAll('.f img')].filter(i=>!i.complete).map(i=>new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true});}));
+    const media=[...v.querySelectorAll('.f img')].filter(i=>!i.complete&&!('anim' in i.dataset)).map(i=>new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true});}));
     Promise.race([Promise.all(media),new Promise(r=>setTimeout(r,900))]).then(()=>{
       if(n!==prepN) return;
       fit(); onScroll(); window.scrollTo(0,0);
