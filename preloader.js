@@ -8,7 +8,8 @@ if(!root.classList.contains('pl-on'))return;
 
 // C color o gráfico · P foto · T tipografía: se alternan para que nunca coincidan dos del mismo tipo seguidas
 const CATS='CCTPPPPCTTTPPPPCTPTPPPTCPTCTCTTTCCPPPPPCCC';
-const IMGS=[...CATS].map((_,i)=>'img/pl/w'+String(i).padStart(2,'0')+'.webp'),CAT=[...CATS];
+const V=innerHeight>innerWidth; // pantalla vertical (móvil)
+const IMGS=[...CATS].map((_,i)=>'img/pl/'+(V?'m/':'')+'w'+String(i).padStart(2,'0')+'.webp'),CAT=[...CATS]; // m/: las mismas a 640 px
 const IW=960,IH=1068;
 const S={speed:75,dur:900,rows:2,hold:200,turns:2,grain:1}; // ajustes elegidos por Patricia (11 dic.)
 
@@ -18,18 +19,23 @@ ld.innerHTML='<div class="pl-half pl-l"></div><div class="pl-half pl-r"></div><d
 const hl=ld.children[0],hr=ld.children[1],fl=ld.children[2],spine=ld.children[3],grain=ld.children[4];
 const logo=document.createElement('div');logo.className='pl-logo';logo.setAttribute('aria-hidden','true');
 document.body.append(logo,ld);
-const V=innerHeight>innerWidth;ld.classList.toggle('pl-v',V);
+ld.classList.toggle('pl-v',V);
 
 const coil=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 36'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='#6e080b'/><stop offset='.12' stop-color='#c8121a'/><stop offset='.3' stop-color='#ff3b33'/><stop offset='.38' stop-color='#ffd0c4'/><stop offset='.46' stop-color='#f0252a'/><stop offset='.75' stop-color='#c4111a'/><stop offset='.88' stop-color='#ff5a4a'/><stop offset='1' stop-color='#5a0507'/></linearGradient><linearGradient id='v' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#000' stop-opacity='.35'/><stop offset='.25' stop-color='#000' stop-opacity='0'/><stop offset='.8' stop-color='#000' stop-opacity='0'/><stop offset='1' stop-color='#000' stop-opacity='.45'/></linearGradient></defs><rect x='3' y='8' width='7' height='20' rx='2' fill='#0d0d0d' opacity='.8'/><rect x='34' y='8' width='7' height='20' rx='2' fill='#0d0d0d' opacity='.8'/><rect x='6' y='6' width='32' height='24' rx='3.5' fill='url(#g)'/><rect x='6' y='6' width='32' height='24' rx='3.5' fill='url(#v)'/><rect x='6.5' y='6.5' width='31' height='1.4' rx='.7' fill='#fff' opacity='.35'/></svg>`;
-const noise=`<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`;
+const noise=`<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`;
 ld.style.setProperty('--pl-coil',`url("data:image/svg+xml,${encodeURIComponent(coil)}")`);
 ld.style.setProperty('--pl-coil-h',`url("data:image/svg+xml,${encodeURIComponent(coil.replace("viewBox='0 0 44 36'>","viewBox='0 0 36 44'><g transform='translate(36 0) rotate(90)'>").replace('</svg>','</g></svg>'))}")`);
 ld.style.setProperty('--pl-noise',`url("data:image/svg+xml,${encodeURIComponent(noise)}")`);
 if(!S.grain)grain.style.display='none';
 
 /* ---------- imágenes ---------- */
-const ready=[];
-IMGS.forEach((src,i)=>{const im=new Image();im.onload=()=>ready.push(i);im.src=src});
+// primero se calcula la animación y después se piden solo las imágenes que salen en ella
+let ready=IMGS.map((_,i)=>i);
+const loaded=[],keep=[];
+function load(ids){ids.forEach(i=>{const im=new Image();keep.push(im);im.fetchPriority='high';im.src=IMGS[i];
+  // decode(): llega ya descomprimida y no frena el fotograma en el que aparece
+  im.decode().then(()=>loaded.push(i),()=>{})})}
+const used=tl=>[...new Set(tl.rs.flatMap(R=>[R.l0,R.r0,...R.flips.flatMap(f=>[f.toL,f.toR])]))].filter(i=>i!=null);
 const decks={C:[],P:[],T:[]};let lastCat='';
 function draw(c){const d=decks[c];if(!d.length){const pool=ready.filter(i=>CAT[i]===c);for(let i=pool.length;i>1;i--){const j=Math.random()*i|0;[pool[i-1],pool[j]]=[pool[j],pool[i-1]]}d.push(...pool)}return d.shift()}
 function pick(not,ex){
@@ -96,6 +102,7 @@ function plan(){
   return{rs,lastStart,lastD,slide,slideD,rise,riseD,end:rise+riseD+120};
 }
 
+const site=[...document.body.children].filter(el=>el!==ld&&el!==logo&&!/^(SCRIPT|STYLE)$/.test(el.tagName));let siteO='0';
 /* ---------- un fotograma exacto para el instante t (ms) ---------- */
 const setBg=(el,c,k,i)=>{if(c[k]!==i){c[k]=i;el.style.backgroundImage=i==null?'none':`url(${IMGS[i]})`}};
 const setV=(el,c,k,v)=>{if(c[k]!==v){c[k]=v;el.style.visibility=v?'visible':'hidden'}};
@@ -126,9 +133,11 @@ function render(t){
   const inLast=t>=tl.lastStart;
   ld.classList.toggle('pl-fin',inLast);
   ld.style.backgroundColor=inLast?'transparent':'';
-  grain.style.opacity=inLast?cl(1-(t-tl.lastStart)/tl.lastD):'';
+  grain.style.opacity=inLast?.265*cl(1-(t-tl.lastStart)/tl.lastD):'';
   const pr=eRise(cl((t-tl.rise)/tl.riseD));
-  root.style.setProperty('--plh',inLast?lerp(.14,1,pr).toFixed(3):'0');
+  // opacidad directa en cada bloque: con una variable en <html> se recalculaban los estilos de toda la web en cada fotograma
+  const o=inLast?lerp(.14,1,pr).toFixed(3):'0';
+  if(o!==siteO){siteO=o;site.forEach(el=>{el.style.opacity=o})}
   // el cuadernillo se desliza a la izquierda (en móvil, hacia arriba)
   const ps=eSlide(cl((t-tl.slide)/tl.slideD)),ax=V?'Y':'X',dx=-((V?innerHeight:innerWidth)/2+(V?spine.offsetHeight:spine.offsetWidth)+40)*ps;
   const tr=ps?`translate${ax}(${dx}px)`:'';hl.style.transform=fl.style.transform=tr;
@@ -144,18 +153,20 @@ function render(t){
 let done=false;
 function finish(){
   if(done)return;done=true;
-  root.classList.remove('pl-on');root.style.removeProperty('--plh');
+  root.classList.remove('pl-on');site.forEach(el=>el.style.removeProperty('opacity'));
   ld.remove();logo.remove();removeEventListener('resize',geo);
 }
 function go(){
-  TL=plan();const t0=performance.now();
+  const t0=performance.now();
   const loop=now=>{T=Math.min(now-t0,TL.end);render(T);if(T<TL.end)requestAnimationFrame(loop);else finish()};
   render(0);requestAnimationFrame(loop);
 }
-// espera a todas las imágenes para que ningún fotograma cambie de golpe; si la conexión es lenta, arranca a los 2,5 s con las que haya
+// espera a las imágenes de la animación para que ningún fotograma cambie de golpe; si la conexión es lenta, a los 2,5 s se recalcula con las que haya
+TL=plan();const need=used(TL);load(need);
 const w0=performance.now();
 (function wait(){
-  if(ready.length>=IMGS.length||(performance.now()-w0>2500&&ready.length>=8))return go();
+  if(loaded.length>=need.length)return go();
+  if(performance.now()-w0>2500&&loaded.length>=8){ready=loaded.slice();decks.C=[];decks.P=[];decks.T=[];TL=plan();return go()}
   if(performance.now()-w0>8000)return finish(); // sin imágenes: se muestra la web sin animación
   setTimeout(wait,50);
 })();
