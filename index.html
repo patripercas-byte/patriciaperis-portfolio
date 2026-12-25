@@ -368,6 +368,8 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .hlabel .ttl .hw i,.work .cap .ttl i,.ix-next .t i{display:inline}
 .hlabel .ttl .hw i::before,.work .cap .ttl i::before{content:"\A";white-space:pre}
 .hlabel .ttl .hw i.nb::before{content:"\A"}
+/* las letras, por encima del subrayado de la línea siguiente: con este interlineado tapaba la J y las g */
+.hlabel .ttl .hw .tx,.hlabel .ttl .hw i,.work .cap .ttl .tx,.work .cap .ttl i{position:relative;z-index:1}
 .stage.hov .hlabel .ttl .hw{background-size:100% .8em}
 @media (max-width:820px){.work .cap{display:block}.work .cap .cat{margin-bottom:12px}.work .cap .disc{margin-top:16px}}
 .ix-next .t,.ix-bar .a{display:inline}
@@ -883,17 +885,17 @@ try{if(home&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList
         <a class="work" href="#super-glue" data-sec="advertising" style="--w:calc(440 * 100vw / 1400);--top:34vh"
            data-cat="Campaña de publicidad" data-ttl="Super Glue<i>Pega y presume</i>" data-disc="Dirección de Arte / Gráficas de campaña">
           <span class="wi"><img src="img/superglue-zapato.jpg" alt="Cartel de la campaña Pega y presume con un zapato rojo pegado" width="1414" height="2000"><span class="vp" aria-hidden="true">Ver proyecto →</span></span>
-          <span class="cap"><span class="cat">Campaña de publicidad</span><span class="ttl">Super Glue <i>Pega y presume</i></span><span class="disc">Dirección de Arte / Gráficas de campaña</span></span>
+          <span class="cap"><span class="cat">Campaña de publicidad</span><span class="ttl"><span class="tx">Super Glue</span> <i>Pega y presume</i></span><span class="disc">Dirección de Arte / Gráficas de campaña</span></span>
         </a>
         <a class="work" href="#jagermeister" data-sec="advertising" style="--w:calc(700 * 100vw / 1400);--top:46vh;--up:30vh"
            data-cat="Campaña de publicidad" data-ttl="Jägermeister<i>Ponle cuernos</i><i>a la Navidad</i>" data-disc="Estrategia / Concepto / Gráficas de campaña">
           <span class="wi"><img src="img/jagermeister-papanoel.jpg" loading="lazy" alt="Papá Noel brinda en una fiesta mientras una chica le pone los cuernos con la mano; una etiqueta verde dice Ponle cuernos a la Navidad" width="1920" height="985"><span class="vp" aria-hidden="true">Ver proyecto →</span></span>
-          <span class="cap"><span class="cat">Campaña de publicidad</span><span class="ttl">Jägermeister <i>Ponle cuernos a la Navidad</i></span><span class="disc">Estrategia / Concepto / Gráficas de campaña</span></span>
+          <span class="cap"><span class="cat">Campaña de publicidad</span><span class="ttl"><span class="tx">Jägermeister</span> <i>Ponle cuernos a la Navidad</i></span><span class="disc">Estrategia / Concepto / Gráficas de campaña</span></span>
         </a>
         <a class="work" href="#duolingo" data-sec="advertising" style="--w:calc(670 * 100vw / 1400);--top:38vh"
            data-cat="Dos propuestas de campaña" data-ttl="Duolingo<i>Se busca Dueto</i> <i>/ El Match</i> <i>Inesperado</i>" data-disc="Estrategia / Concepto / Gráficas de campaña">
           <span class="wi"><img src="img/duolingo-dos-campanas.jpg" loading="lazy" alt="Las dos campañas para Duolingo en una imagen partida en diagonal: Se busca dueto, con Duo de mánager, y El match más inesperado, con Duo en un estadio" width="1600" height="900"><span class="vp" aria-hidden="true">Ver proyecto →</span></span>
-          <span class="cap"><span class="cat">Dos propuestas de campaña</span><span class="ttl">Duolingo <i>Se busca Dueto /</i> <i>El Match Inesperado</i></span><span class="disc">Estrategia / Concepto / Gráficas de campaña</span></span>
+          <span class="cap"><span class="cat">Dos propuestas de campaña</span><span class="ttl"><span class="tx">Duolingo</span> <i>Se busca Dueto /</i> <i>El Match Inesperado</i></span><span class="disc">Estrategia / Concepto / Gráficas de campaña</span></span>
         </a>
       </div>
       <div class="hint" id="hint">Scroll →</div>
@@ -1845,7 +1847,7 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
     if(!w){ offT=setTimeout(()=>{ if(curW) return; stage.classList.remove('hov'); works.forEach(o=>o.classList.remove('on')); onScroll(); },120); return; }
     works.forEach(o=>o.classList.toggle('on',o===w));
     hlabel.querySelector('.cat').textContent=w.dataset.cat;
-    hlabel.querySelector('.ttl').innerHTML='<span class="hw">'+w.dataset.ttl.replace(/<br>/g,'<i class="nb"></i>')+'</span>';
+    hlabel.querySelector('.ttl').innerHTML='<span class="hw">'+w.dataset.ttl.replace(/<br>/g,'<i class="nb"></i>').replace(/^[^<]+/,'<span class="tx">$&</span>')+'</span>';
     hlabel.querySelector('.disc').textContent=w.dataset.disc;
     stage.classList.add('hov'); onScroll();
   }
