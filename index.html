@@ -1339,6 +1339,34 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
     });
     list.innerHTML=html;
     let cur=0, page=0;
+    /* precarga: al entrar en The Liaison se descargan en segundo plano las portadas y miniaturas de todos los artículos y después sus dobles páginas,
+       para que al pinchar ya estén. En móvil (o con ahorro de datos) solo la portada y las miniaturas del artículo siguiente, al llegar al índice. */
+    const warm=new Map(), queue=[]; let busy=0, eager=false;
+    const srcs=(i,from,to)=>Array.from({length:A[i][3]},(_,j)=>'img/art/a'+pad(i+1)+'_'+(j+1)+'.jpg').slice(from,to);
+    const minis=i=>Array.from({length:A[i][3]},(_,j)=>'img/art/t'+pad(i+1)+'_'+(j+1)+'.jpg');
+    const light=()=>mq.matches||!!(navigator.connection&&navigator.connection.saveData);
+    function pump(){
+      while(busy<6&&queue.length){
+        const src=queue.shift(); if(warm.has(src)) continue;
+        const im=new Image(); warm.set(src,im); busy++;
+        im.onload=()=>{busy--;pump();};
+        im.onerror=()=>{busy--;warm.delete(src);pump();};
+        im.src=src;
+      }
+    }
+    function warmUp(list,first){ first?queue.unshift(...list):queue.push(...list); pump(); }
+    function warmAll(){
+      if(eager||light()||root.closest('.view').hidden) return;
+      eager=true;
+      reel.querySelectorAll('img').forEach(im=>{im.loading='eager';});
+      const all=A.map((_,i)=>i);
+      warmUp([...all.flatMap(i=>[...srcs(i,0,1),...minis(i)]),...all.flatMap(i=>srcs(i,1))]);
+    }
+    const warmNext=()=>{ const n=(cur+1)%A.length; warmUp([...srcs(n,0,1),...minis(n)]); };
+    let near=false;
+    new IntersectionObserver(es=>{ near=es[es.length-1].isIntersecting; if(near&&light()) warmNext(); }).observe(root);
+    addEventListener('hashchange',()=>setTimeout(warmAll,0));
+    if(document.readyState==='complete') warmAll(); else addEventListener('load',warmAll);
     function setPage(p,fromScroll){
       page=p;
       reel.querySelectorAll('img').forEach((im,j)=>im.classList.toggle('on',j===p));
@@ -1354,14 +1382,49 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
       document.getElementById('ixBarA').innerHTML=({'Think First, Shoot Later/ Shoot First, Think Later':'Think First, Shoot Later/<br>Shoot First, Think Later','Between the Bullet Train and the Printing Press':'Between the Bullet Train<br>and the Printing Press'})[a[1]]||a[1];
       document.getElementById('ixNextT').innerHTML=({'Think First, Shoot Later/ Shoot First, Think Later':'Think First, Shoot Later/<br>Shoot First, Think Later','Between the Bullet Train and the Printing Press':'Between the Bullet Train<br>and the Printing Press'})[A[(i+1)%A.length][1]]||A[(i+1)%A.length][1];
       const id=pad(i+1), nums=Array.from({length:a[3]},(_,j)=>j+1);
-      document.getElementById('ixTxt').innerHTML=(window.__lang==='en'?EN_ART[i]:a[4]);
-      reel.innerHTML=nums.map((n,j)=>'<img src="img/art/a'+id+'_'+n+'.jpg" alt="'+a[1]+(window.__lang==='en'?(j?', spread '+j:', article cover'):(j?', doble página '+j:', portada del artículo'))+'" loading="lazy">').join('');
+      document.getElementById('ixTxt').innerHTML=(window.__lang==='en'?EN_ART[i]:a[4]); rag();
+      reel.innerHTML=nums.map((n,j)=>'<img src="img/art/a'+id+'_'+n+'.jpg" alt="'+a[1]+(window.__lang==='en'?(j?', spread '+j:', article cover'):(j?', doble página '+j:', portada del artículo'))+'" decoding="sync" loading="'+(eager?'eager':'lazy')+'">').join('');
       thumbs.innerHTML=nums.map((n,j)=>'<button class="ix-thumb" type="button" data-p="'+j+'" aria-label="'+(window.__lang==='en'?(j?'View spread '+j:'View cover'):(j?'Ver doble página '+j:'Ver portada'))+'"><img src="img/art/t'+id+'_'+n+'.jpg" alt=""></button>').join('');
       reel.scrollLeft=0;
       list.querySelectorAll('.ix-item').forEach(b=>b.setAttribute('aria-current',+b.dataset.i===i?'true':'false'));
       setPage(0,true);
+      if(eager) warmUp(srcs(i,0),true); else if(near) warmNext();
       if(scroll) root.scrollIntoView({block:'start'});
     }
+    /* saltos de línea del texto del artículo: reparte el párrafo entero para que el margen derecho quede parejo, la última línea nunca se quede en
+       una o dos palabras sueltas, no acaben líneas en «y», «de», «la»… y las cifras no se separen de su unidad (120 g) */
+    const txt=document.getElementById('ixTxt'); let txtW=0;
+    function rag(){
+      txt.querySelectorAll('br').forEach(b=>b.remove()); txt.normalize(); txt.style.whiteSpace='';
+      const cs=getComputedStyle(txt), W=txt.getBoundingClientRect().width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+      if(!(W>0)) return;
+      txt.style.whiteSpace='nowrap';
+      const w=[], rg=document.createRange(), tw=document.createTreeWalker(txt,NodeFilter.SHOW_TEXT); let nd, glue=false;
+      while(nd=tw.nextNode()) for(const m of nd.data.matchAll(/\s+|\S+/g)){
+        if(/^\s/.test(m[0])){ glue=false; continue; }
+        rg.setStart(nd,m.index); rg.setEnd(nd,m.index+m[0].length); const q=rg.getBoundingClientRect();
+        if(glue){ const l=w[w.length-1]; l.t+=m[0]; l.b=q.right; } else w.push({t:m[0],a:q.left,b:q.right,nd,at:m.index});
+        glue=true;
+      }
+      const n=w.length, best=Array(n+1).fill(Infinity), next=Array(n+1).fill(n); best[n]=0;
+      for(let i=n-1;i>=0;i--) for(let j=i;j<n;j++){
+        const len=(w[j].b-w[i].a)/W; if(len>1&&j>i) break;
+        let c;
+        if(j===n-1) c=Math.max(0,.6-len)*60+(j-i<2?20:0);
+        else{
+          c=Math.pow(1-len,2)*40;
+          const t=w[j].t, k=t.replace(/[^\p{L}\p{N}]/gu,'').length;
+          if(/\d$/.test(t)&&/^(g|de|A\d)\b/.test(w[j+1].t)) c+=30;
+          if(k<=2&&/[\p{L}]$/u.test(t)) c+=k<2?1.6:.9;
+          if(j&&k<=3&&/[.:]$/.test(w[j-1].t)) c+=2;
+        }
+        if(c+best[j+1]<best[i]){ best[i]=c+best[j+1]; next[i]=j+1; }
+      }
+      const cuts=[]; for(let i=next[0];i<n;i=next[i]) cuts.push(w[i]);
+      cuts.reverse().forEach(x=>{ const t=x.at?x.nd.splitText(x.at):x.nd; t.parentNode.insertBefore(document.createElement('br'),t); });
+    }
+    new ResizeObserver(()=>{ const v=txt.getBoundingClientRect().width; if(Math.abs(v-txtW)>.5){ txtW=v; rag(); } }).observe(txt);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>rag());
     window.__ixRender=()=>setArticle(cur,false);
     function close(){ root.classList.remove('open'); bar.setAttribute('aria-expanded','false'); }
     list.addEventListener('click',e=>{const b=e.target.closest('.ix-item'); if(!b) return; root.classList.add('picked'); const wasOpen=root.classList.contains('open'); close(); setArticle(+b.dataset.i,wasOpen);});
