@@ -828,6 +828,18 @@ try{if(home&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList
 /* footer: fondo blanco y letra negra */
 #contact-sec{background:#fff!important;color:#141414!important}
 #contact-sec .copy{color:#141414;border-color:#141414}
+/* footer bajo: el email a la izquierda y los demás datos a su derecha, en la misma línea */
+@media (min-width:821px){
+  #contact-sec.ab{display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:end;padding-block:calc(40 * var(--u)) calc(44 * var(--u))}
+  #contact-sec .cat{grid-column:1/-1}
+  #contact-sec .ab-h{margin:calc(12 * var(--u)) 0 0;font-size:calc(52 * var(--u))}
+  #contact-sec .ab-l{align-items:start}
+}
+@media (max-width:820px){
+  #contact-sec.ab{padding-block:32px 36px}
+  #contact-sec .ab-h{margin:8px 0 20px}
+  #contact-sec .ab-l{grid-template-columns:auto auto;justify-content:space-between;gap:16px 20px}
+}
 /* en About el footer va en negro */
 :root.abr #contact-sec{background:#141414!important;color:#f2f1ee!important}
 :root.abr #contact-sec .copy{color:#f2f1ee;border-color:#f2f1ee}
