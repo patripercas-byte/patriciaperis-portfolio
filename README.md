@@ -4,6 +4,8 @@ Portfolio de Patricia Peris: diseño editorial, dirección de arte, tipografía 
 
 Proyectos: *The Liaison* Issue 1, Connect by Chanel x AnOther, Edición Limitada y Zaha.
 
+Fotografía (`#photography`): Alaska y Lisboa. Las tarjetas con `data-sec="photography"` solo salen en esa portada.
+
 ## Estructura
 
 ```
