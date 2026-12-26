@@ -833,7 +833,7 @@ try{if(home&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList
 :root.abr #contact-sec .copy{color:#f2f1ee;border-color:#f2f1ee}
 /* control del scroll en los proyectos: cada sección se encaja arriba al acercarse, y el título pequeño se aparta si choca con un texto */
 @media (min-width:821px){
-  html:not(.dk){scroll-snap-type:y mandatory}
+  html:not(.dk):not(.libre){scroll-snap-type:y mandatory}
   .view:not([data-route="home"]) > *,#contact-sec{scroll-snap-align:start;scroll-snap-stop:always}
 }
 /* pop-up de contacto (se abre desde Contact en la cabecera) */
@@ -2077,6 +2077,8 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
     try{document.activeElement&&document.activeElement.blur();}catch(e){}
     route=routeFromHash();
     const h=location.hash.slice(1), prevSec=sec; sec=SECS.includes(h)?h:'';
+    /* fotografía: scroll libre, sin encaje, para poder recorrer las fotos deprisa */
+    document.documentElement.classList.toggle('libre',works.some(w=>w.dataset.sec==='photography'&&w.getAttribute('href')==='#'+route));
     if(route==='home'){ setOn(null); works.forEach(w=>w.hidden=!!sec&&w.dataset.sec!==sec); document.getElementById('soon').hidden=sec!=='photography';
       if(sec!==prevSec&&track.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches) track.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'}); }
     document.documentElement.classList.toggle('dk',route==='home');
@@ -2823,7 +2825,7 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
     return false;
   }
   addEventListener('wheel',e=>{
-    if(route==='home'||mq.matches||e.ctrlKey||e.defaultPrevented||!e.cancelable||document.fullscreenElement||document.querySelector('dialog[open]')) return;
+    if(route==='home'||root.classList.contains('libre')||mq.matches||e.ctrlKey||e.defaultPrevented||!e.cancelable||document.fullscreenElement||document.querySelector('dialog[open]')) return;
     if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||ownScroll(e.target,e.deltaY)) return;
     e.preventDefault();
     const dy=e.deltaY*(e.deltaMode===1?20:e.deltaMode===2?innerHeight:1); if(!dy) return;
