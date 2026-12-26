@@ -652,16 +652,12 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .dti img{display:block;width:100%;height:auto;margin-bottom:calc(16 * var(--u))}
 .cg-im{height:calc(118 * var(--u))}
 .cg-p img{display:block;width:100%;height:calc(66 * var(--u));object-fit:cover;margin-bottom:calc(6 * var(--u))}
-/* fotografía: todas las fotos del viaje, a sangre y en una sola pantalla */
-.f.gal.full{height:100vh;height:100svh;min-height:480px;aspect-ratio:auto;box-sizing:border-box;padding:0;display:flex;flex-direction:column;gap:4px;background:#131312}
-.gal-f{flex:1 1 0;min-height:0;display:flex;gap:4px}
-.gal button{flex:var(--ar) 1 0;min-width:0;padding:0;border:0;background:none;cursor:zoom-in}
+/* fotografía: todas las fotos de la página, juntas en una pantalla */
+.f.gal.full{height:auto;min-height:100vh;min-height:100svh;aspect-ratio:auto;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(8 * var(--u));padding:max(84px, calc(84 * var(--u))) 0 calc(40 * var(--u))}
+.gal-f{display:flex;gap:calc(8 * var(--u));width:min(calc(var(--gw) * var(--u)), calc((100svh - 130px) * var(--gw) / 610))}
+.gal button{flex:var(--ar) 1 0;min-width:0;padding:0;border:0;background:none;cursor:zoom-in;aspect-ratio:var(--ar)}
 .gal img{display:block;width:100%;height:100%;object-fit:cover}
-.gal button:focus-visible{outline:3px solid #fff200;outline-offset:-3px}
-/* mientras el grid ocupa la pantalla, el menú se aparta para no tapar las fotos */
-.hdr{transition:opacity .25s}
-.gal-on .hdr:not(:focus-within){opacity:0}
-.gal-on .hdr:not(:focus-within) *{pointer-events:none!important}
+.gal button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .vis{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#131312;color:#f2f1ee;overflow:hidden}
 .vis::backdrop{background:#131312}
 .vis img{position:absolute;inset:64px max(20px,6vw);width:calc(100% - 2*max(20px,6vw));height:calc(100% - 128px);object-fit:contain}
@@ -670,9 +666,9 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .vis .v-x{top:8px;right:max(0px, calc(6vw - 20px))}.vis .v-a{left:max(0px, calc(6vw - 20px));bottom:8px}.vis .v-s{right:max(0px, calc(6vw - 20px));bottom:8px}
 .vis p{position:absolute;left:0;right:0;bottom:22px;margin:0;text-align:center;font:400 12px/1.2 var(--sans);color:#9a9893}
 @media (max-width:820px){
-  .view > .f.gal.full:not(.hero):not(.dp){flex-flow:row wrap;gap:3px;height:auto;min-height:0;padding:0}
+  .view > .f.gal.full:not(.hero):not(.dp){display:block;columns:3;column-gap:6px;min-height:0;padding:28px 16px}
   .gal-f{display:contents}
-  .gal button{flex:var(--ar) 1 calc(var(--ar) * 84px);height:96px}
+  .gal button{display:block;width:100%;margin:0 0 6px;break-inside:avoid}
 }
 /* fotografía: foto a sangre */
 .sang > img{display:block;width:100%;height:100%;object-fit:cover}
@@ -1835,95 +1831,50 @@ try{if(home&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList
 
   <section class="f dark full sang" data-theme="dark" style="--h:788"><img loading="lazy" src="img/alaska-camarero.jpg" alt="Silueta de alguien del servicio con una bandeja, frente a la ventana" width="2400" height="1800"></section>
 
-  <section class="f dark full gal" data-theme="dark" style="--h:788">
+  <section class="f light full gal" data-theme="light" style="--h:788;--gw:1130">
     <div class="gal-f">
-      <button type="button" data-g="img/alaska-blackjack.jpg" style="--ar:1.333"><img src="img/t/alaska-blackjack.jpg" loading="lazy" alt="Una mesa de blackjack y un hombre con camisa roja" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-tragaperras.jpg" style="--ar:1.333"><img src="img/t/alaska-tragaperras.jpg" loading="lazy" alt="Una persona juega a las tragaperras" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-salon.jpg" style="--ar:1.501"><img src="img/t/alaska-salon.jpg" loading="lazy" alt="Parejas bailando bajo focos rosas" width="560" height="373"></button>
-      <button type="button" data-g="img/alaska-orquesta.jpg" style="--ar:1.333"><img src="img/t/alaska-orquesta.jpg" loading="lazy" alt="Gente de etiqueta bailando bajo una luz azul" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-baile.jpg" style="--ar:1.501"><img src="img/t/alaska-baile.jpg" loading="lazy" alt="Una pareja baila bajo un foco azul" width="560" height="373"></button>
-      <button type="button" data-g="img/alaska-pista.jpg" style="--ar:1.501"><img src="img/t/alaska-pista.jpg" loading="lazy" alt="La pista de baile vista desde arriba" width="560" height="373"></button>
-      <button type="button" data-g="img/alaska-esmoquin.jpg" style="--ar:1.501"><img src="img/t/alaska-esmoquin.jpg" loading="lazy" alt="Una pareja de etiqueta baila, vista desde arriba" width="560" height="373"></button>
-      <button type="button" data-g="img/alaska-gorros.jpg" style="--ar:1.333"><img src="img/t/alaska-gorros.jpg" loading="lazy" alt="Turistas con sombrero en una calle soleada" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-bandera.jpg" style="--ar:1.333"><img src="img/t/alaska-bandera.jpg" loading="lazy" alt="Una bandera estadounidense delante de una montaña" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-totem-alto.jpg" style="--ar:0.750"><img src="img/t/alaska-totem-alto.jpg" loading="lazy" alt="Un tótem alto y un grupo de visitantes a sus pies" width="420" height="560"></button>
+      <button type="button" style="--ar:1.333"><img src="img/alaska-ventana.jpg" loading="lazy" alt="Un hombre desayuna frente a un ventanal con el agua turquesa y la montaña al otro lado" width="1700" height="1275"></button>
+      <button type="button" style="--ar:1.333"><img src="img/alaska-glaciar.jpg" loading="lazy" alt="Un hombre de espaldas mira un glaciar por la ventana del barco" width="1400" height="1050"></button>
+      <button type="button" style="--ar:1.333"><img src="img/alaska-sofa.jpg" loading="lazy" alt="Una mujer bebe en un sofá rojo, con la montaña detrás del cristal" width="1400" height="1050"></button>
+      <button type="button" style="--ar:1.333"><img src="img/alaska-prismaticos.jpg" loading="lazy" alt="Una pareja mira la montaña desde la cubierta, con prismáticos" width="1700" height="1275"></button>
+      <button type="button" style="--ar:1.333"><img src="img/alaska-selfi.jpg" loading="lazy" alt="Pasajeros haciéndose fotos delante de un glaciar" width="1400" height="1050"></button>
+      <button type="button" style="--ar:1.502"><img src="img/alaska-barco.jpg" loading="lazy" alt="Un barco pequeño lleno de gente, con montañas nevadas al fondo" width="1400" height="932"></button>
     </div>
     <div class="gal-f">
-      <button type="button" data-g="img/alaska-cascada.jpg" style="--ar:1.333"><img src="img/t/alaska-cascada.jpg" loading="lazy" alt="Rocas con musgo junto a una cascada" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-mirador.jpg" style="--ar:1.359"><img src="img/t/alaska-mirador.jpg" loading="lazy" alt="Gente en un mirador de madera sobre el río" width="560" height="412"></button>
-      <button type="button" data-g="img/alaska-arroyo.jpg" style="--ar:1.333"><img src="img/t/alaska-arroyo.jpg" loading="lazy" alt="Visitantes mirando casas de madera sobre un arroyo" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-arroyo-pelo.jpg" style="--ar:1.007"><img src="img/t/alaska-arroyo-pelo.jpg" loading="lazy" alt="Una mujer rubia de espaldas frente al arroyo" width="560" height="556"></button>
-      <button type="button" data-g="img/alaska-raices.jpg" style="--ar:1.501"><img src="img/t/alaska-raices.jpg" loading="lazy" alt="Troncos caídos y brotes en el bosque" width="560" height="373"></button>
-      <button type="button" data-g="img/alaska-abeto.jpg" style="--ar:0.666"><img src="img/t/alaska-abeto.jpg" loading="lazy" alt="Un abeto iluminado entre ramas" width="373" height="560"></button>
-      <button type="button" data-g="img/alaska-cabos.jpg" style="--ar:1.501"><img src="img/t/alaska-cabos.jpg" loading="lazy" alt="Cabos, bidones y un kayak verde dentro de una barca" width="560" height="373"></button>
-      <button type="button" data-g="img/alaska-pescadero.jpg" style="--ar:0.666"><img src="img/t/alaska-pescadero.jpg" loading="lazy" alt="El hombre que limpia pescado junto al Laurianne, visto de más lejos" width="373" height="560"></button>
-      <button type="button" data-g="img/alaska-laurianne.jpg" style="--ar:0.705"><img src="img/t/alaska-laurianne.jpg" loading="lazy" alt="Un hombre limpia pescado en el muelle, junto a la proa del Laurianne" width="395" height="560"></button>
-      <button type="button" data-g="img/alaska-moto.jpg" style="--ar:1.501"><img src="img/t/alaska-moto.jpg" loading="lazy" alt="Una moto roja y su sombra, vistas desde arriba" width="560" height="373"></button>
-      <button type="button" data-g="img/alaska-bar.jpg" style="--ar:1.501"><img src="img/t/alaska-bar.jpg" loading="lazy" alt="Un cartel que dice «Husband daycare» junto a la puerta de un bar" width="560" height="373"></button>
+      <button type="button" style="--ar:1.502"><img src="img/alaska-horizonte.jpg" loading="lazy" alt="Gente asomada a la borda bajo un cielo azul enorme" width="2400" height="1598"></button>
+      <button type="button" style="--ar:1.502"><img src="img/alaska-movimiento.jpg" loading="lazy" alt="Tres viajeros en la plataforma del tren, con el paisaje borroso" width="1700" height="1132"></button>
+      <button type="button" style="--ar:1.429"><img src="img/alaska-bosque-tren.jpg" loading="lazy" alt="Un pasajero con gorra mira el bosque y el río desde el tren" width="1400" height="980"></button>
+      <button type="button" style="--ar:1.454"><img src="img/alaska-foto.jpg" loading="lazy" alt="Una mujer de espaldas fotografía la montaña con el móvil" width="1400" height="963"></button>
+      <button type="button" style="--ar:0.899"><img src="img/alaska-camara.jpg" loading="lazy" alt="Un hombre con una cámara asomado al paisaje desde la sombra" width="1100" height="1224"></button>
+      <button type="button" style="--ar:1.129"><img src="img/alaska-nino.jpg" loading="lazy" alt="Un niño rubio mira las montañas por la ventana del tren" width="1400" height="1240"></button>
+      <button type="button" style="--ar:1.333"><img src="img/alaska-viaducto.jpg" loading="lazy" alt="Un viaducto de madera abandonado entre la vegetación" width="1700" height="1275"></button>
     </div>
     <div class="gal-f">
-      <button type="button" data-g="img/alaska-reloj.jpg" style="--ar:1.393"><img src="img/t/alaska-reloj.jpg" loading="lazy" alt="Una plaza con un reloj antiguo de pie" width="560" height="402"></button>
-      <button type="button" data-g="img/alaska-ciclistas.jpg" style="--ar:1.346"><img src="img/t/alaska-ciclistas.jpg" loading="lazy" alt="Una bicicleta pasa entre dos tótems oscuros" width="560" height="416"></button>
-      <button type="button" data-g="img/alaska-bici.jpg" style="--ar:1.501"><img src="img/t/alaska-bici.jpg" loading="lazy" alt="Un hombre cruza la calle en bicicleta delante de unos edificios de madera" width="560" height="373"></button>
-      <button type="button" data-g="img/alaska-hidroaviones.jpg" style="--ar:1.501"><img src="img/t/alaska-hidroaviones.jpg" loading="lazy" alt="Hidroaviones amarrados en fila" width="560" height="373"></button>
-      <button type="button" data-g="img/alaska-barco.jpg" style="--ar:1.501"><img src="img/t/alaska-barco.jpg" loading="lazy" alt="Un barco pequeño lleno de gente, con montañas nevadas al fondo" width="560" height="373"></button>
-      <button type="button" data-g="img/alaska-horizonte.jpg" style="--ar:1.501"><img src="img/t/alaska-horizonte.jpg" loading="lazy" alt="Gente asomada a la borda bajo un cielo azul enorme" width="560" height="373"></button>
-      <button type="button" data-g="img/alaska-muelle.jpg" style="--ar:1.501"><img src="img/t/alaska-muelle.jpg" loading="lazy" alt="Una persona con sombrero descansa en un banco del muelle" width="560" height="373"></button>
-      <button type="button" data-g="img/alaska-bosque-tren.jpg" style="--ar:1.429"><img src="img/t/alaska-bosque-tren.jpg" loading="lazy" alt="Un pasajero con gorra mira el bosque y el río desde el tren" width="560" height="392"></button>
-      <button type="button" data-g="img/alaska-nino.jpg" style="--ar:1.129"><img src="img/t/alaska-nino.jpg" loading="lazy" alt="Un niño rubio mira las montañas por la ventana del tren" width="560" height="496"></button>
-      <button type="button" data-g="img/alaska-camara.jpg" style="--ar:0.898"><img src="img/t/alaska-camara.jpg" loading="lazy" alt="Un hombre con una cámara asomado al paisaje desde la sombra" width="503" height="560"></button>
+      <button type="button" style="--ar:1.333"><img src="img/alaska-saludo.jpg" loading="lazy" alt="Una mujer de pelo blanco saluda a una locomotora amarilla" width="1400" height="1050"></button>
+      <button type="button" style="--ar:1.201"><img src="img/alaska-vagon.jpg" loading="lazy" alt="Un vagón antiguo parado en la estación, bajo la montaña" width="1400" height="1166"></button>
+      <button type="button" style="--ar:0.750"><img src="img/alaska-troncos.jpg" loading="lazy" alt="Troncos altos en un bosque oscuro" width="1100" height="1467"></button>
+      <button type="button" style="--ar:1.333"><img src="img/alaska-claro.jpg" loading="lazy" alt="Un claro de hierba entre los árboles, con el agua al fondo" width="1400" height="1050"></button>
+      <button type="button" style="--ar:0.750"><img src="img/alaska-totem.jpg" loading="lazy" alt="Un tótem de madera entre la niebla" width="1100" height="1467"></button>
+      <button type="button" style="--ar:1.333"><img src="img/alaska-totems.jpg" loading="lazy" alt="Tótems pintados y gastados, tumbados en el suelo" width="1400" height="1050"></button>
+      <button type="button" style="--ar:1.502"><img src="img/alaska-bici.jpg" loading="lazy" alt="Un hombre cruza la calle en bicicleta delante de unos edificios de madera" width="1700" height="1132"></button>
+      <button type="button" style="--ar:1.346"><img src="img/alaska-ciclistas.jpg" loading="lazy" alt="Una bicicleta pasa entre dos tótems oscuros" width="1400" height="1040"></button>
     </div>
     <div class="gal-f">
-      <button type="button" data-g="img/alaska-foto.jpg" style="--ar:1.455"><img src="img/t/alaska-foto.jpg" loading="lazy" alt="Una mujer de espaldas fotografía la montaña con el móvil" width="560" height="385"></button>
-      <button type="button" data-g="img/alaska-movimiento.jpg" style="--ar:1.501"><img src="img/t/alaska-movimiento.jpg" loading="lazy" alt="Tres viajeros en la plataforma del tren, con el paisaje borroso" width="560" height="373"></button>
-      <button type="button" data-g="img/alaska-valle.jpg" style="--ar:1.407"><img src="img/t/alaska-valle.jpg" loading="lazy" alt="Un valle con picos nevados al fondo" width="560" height="398"></button>
-      <button type="button" data-g="img/alaska-ladera.jpg" style="--ar:1.333"><img src="img/t/alaska-ladera.jpg" loading="lazy" alt="Laderas verdes que bajan hacia un valle azul" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-viaducto-lejos.jpg" style="--ar:1.333"><img src="img/t/alaska-viaducto-lejos.jpg" loading="lazy" alt="El viaducto abandonado, visto de lejos" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-viaducto.jpg" style="--ar:1.333"><img src="img/t/alaska-viaducto.jpg" loading="lazy" alt="Un viaducto de madera abandonado entre la vegetación" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-viaducto-lado.jpg" style="--ar:1.333"><img src="img/t/alaska-viaducto-lado.jpg" loading="lazy" alt="El viaducto oxidado, visto de lado" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-saludo.jpg" style="--ar:1.333"><img src="img/t/alaska-saludo.jpg" loading="lazy" alt="Una mujer de pelo blanco saluda a una locomotora amarilla" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-vagon.jpg" style="--ar:1.202"><img src="img/t/alaska-vagon.jpg" loading="lazy" alt="Un vagón antiguo parado en la estación, bajo la montaña" width="560" height="466"></button>
-      <button type="button" data-g="img/alaska-lena.jpg" style="--ar:1.333"><img src="img/t/alaska-lena.jpg" loading="lazy" alt="Un chico corta leña junto a una casa verde" width="560" height="420"></button>
+      <button type="button" style="--ar:1.502"><img src="img/alaska-moto.jpg" loading="lazy" alt="Una moto roja y su sombra, vistas desde arriba" width="1400" height="932"></button>
+      <button type="button" style="--ar:1.502"><img src="img/alaska-bar.jpg" loading="lazy" alt="Un cartel que dice «Husband daycare» junto a la puerta de un bar" width="1400" height="932"></button>
+      <button type="button" style="--ar:1.279"><img src="img/alaska-rebajas.jpg" loading="lazy" alt="Un perchero con un cartel de 50 % de descuento en plena calle" width="1400" height="1095"></button>
+      <button type="button" style="--ar:1.502"><img src="img/alaska-muelle.jpg" loading="lazy" alt="Una persona con sombrero descansa en un banco del muelle" width="1700" height="1132"></button>
+      <button type="button" style="--ar:1.502"><img src="img/alaska-hidroaviones.jpg" loading="lazy" alt="Hidroaviones amarrados en fila" width="1400" height="932"></button>
+      <button type="button" style="--ar:1.502"><img src="img/alaska-cabos.jpg" loading="lazy" alt="Cabos, bidones y un kayak verde dentro de una barca" width="1400" height="932"></button>
     </div>
     <div class="gal-f">
-      <button type="button" data-g="img/alaska-hacha.jpg" style="--ar:1.333"><img src="img/t/alaska-hacha.jpg" loading="lazy" alt="Dos personas cortando y apilando leña" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-motorista.jpg" style="--ar:1.267"><img src="img/t/alaska-motorista.jpg" loading="lazy" alt="Un hombre con gorra pasa en moto" width="560" height="442"></button>
-      <button type="button" data-g="img/alaska-rebajas.jpg" style="--ar:1.279"><img src="img/t/alaska-rebajas.jpg" loading="lazy" alt="Un perchero con un cartel de 50 % de descuento en plena calle" width="560" height="438"></button>
-      <button type="button" data-g="img/alaska-mesa.jpg" style="--ar:1.116"><img src="img/t/alaska-mesa.jpg" loading="lazy" alt="Una mujer con sudadera verde sentada en una mesa de pícnic" width="560" height="502"></button>
-      <button type="button" data-g="img/alaska-banco-montana.jpg" style="--ar:1.333"><img src="img/t/alaska-banco-montana.jpg" loading="lazy" alt="Montañas reflejadas en los cristales de una oficina bancaria" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-calle.jpg" style="--ar:1.333"><img src="img/t/alaska-calle.jpg" loading="lazy" alt="Un hombre de espaldas en una calle vacía" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-autobuses.jpg" style="--ar:1.333"><img src="img/t/alaska-autobuses.jpg" loading="lazy" alt="Viajeros junto a unos autobuses blancos" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-cola.jpg" style="--ar:1.250"><img src="img/t/alaska-cola.jpg" loading="lazy" alt="Gente esperando a la sombra junto al césped" width="560" height="448"></button>
-      <button type="button" data-g="img/alaska-paseo-agua.jpg" style="--ar:1.333"><img src="img/t/alaska-paseo-agua.jpg" loading="lazy" alt="Tres personas pasean junto al agua, con montañas al fondo" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-conductor.jpg" style="--ar:1.333"><img src="img/t/alaska-conductor.jpg" loading="lazy" alt="Un conductor sonríe en el retrovisor del autobús" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-toldo.jpg" style="--ar:1.333"><img src="img/t/alaska-toldo.jpg" loading="lazy" alt="Una pareja sentada bajo un toldo azul" width="560" height="420"></button>
-    </div>
-    <div class="gal-f">
-      <button type="button" data-g="img/alaska-helechos.jpg" style="--ar:1.333"><img src="img/t/alaska-helechos.jpg" loading="lazy" alt="Helechos y troncos en la sombra" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-claro.jpg" style="--ar:1.333"><img src="img/t/alaska-claro.jpg" loading="lazy" alt="Un claro de hierba entre los árboles, con el agua al fondo" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-tronco-caido.jpg" style="--ar:1.333"><img src="img/t/alaska-tronco-caido.jpg" loading="lazy" alt="Un tronco caído cruza el bosque" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-charca.jpg" style="--ar:1.333"><img src="img/t/alaska-charca.jpg" loading="lazy" alt="Una charca entre raíces y ramas" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-troncos.jpg" style="--ar:0.750"><img src="img/t/alaska-troncos.jpg" loading="lazy" alt="Troncos altos en un bosque oscuro" width="420" height="560"></button>
-      <button type="button" data-g="img/alaska-ramas.jpg" style="--ar:1.333"><img src="img/t/alaska-ramas.jpg" loading="lazy" alt="Ramas cruzadas a contraluz" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-verde.jpg" style="--ar:1.333"><img src="img/t/alaska-verde.jpg" loading="lazy" alt="Un claro verde entre los árboles" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-autobus-dentro.jpg" style="--ar:1.414"><img src="img/t/alaska-autobus-dentro.jpg" loading="lazy" alt="Pasajeros de espaldas dentro de un autobús" width="560" height="396"></button>
-      <button type="button" data-g="img/alaska-prismaticos.jpg" style="--ar:1.333"><img src="img/t/alaska-prismaticos.jpg" loading="lazy" alt="Una pareja mira la montaña desde la cubierta, con prismáticos" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-cubierta.jpg" style="--ar:1.194"><img src="img/t/alaska-cubierta.jpg" loading="lazy" alt="Un hombre sentado en la cubierta del barco, junto a un juego pintado en el suelo" width="560" height="469"></button>
-      <button type="button" data-g="img/alaska-ventana.jpg" style="--ar:1.333"><img src="img/t/alaska-ventana.jpg" loading="lazy" alt="Un hombre desayuna frente a un ventanal con el agua turquesa y la montaña al otro lado" width="560" height="420"></button>
-    </div>
-    <div class="gal-f">
-      <button type="button" data-g="img/alaska-camarero.jpg" style="--ar:1.333"><img src="img/t/alaska-camarero.jpg" loading="lazy" alt="Silueta de alguien del servicio con una bandeja, frente a la ventana" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-selfi.jpg" style="--ar:1.333"><img src="img/t/alaska-selfi.jpg" loading="lazy" alt="Pasajeros haciéndose fotos delante de un glaciar" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-glaciar.jpg" style="--ar:1.333"><img src="img/t/alaska-glaciar.jpg" loading="lazy" alt="Un hombre de espaldas mira un glaciar por la ventana del barco" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-sofa.jpg" style="--ar:1.333"><img src="img/t/alaska-sofa.jpg" loading="lazy" alt="Una mujer bebe en un sofá rojo, con la montaña detrás del cristal" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-piscina.jpg" style="--ar:0.648"><img src="img/t/alaska-piscina.jpg" loading="lazy" alt="La piscina del barco, con la montaña detrás" width="363" height="560"></button>
-      <button type="button" data-g="img/alaska-totem.jpg" style="--ar:0.750"><img src="img/t/alaska-totem.jpg" loading="lazy" alt="Un tótem de madera entre la niebla" width="420" height="560"></button>
-      <button type="button" data-g="img/alaska-chubasquero.jpg" style="--ar:0.750"><img src="img/t/alaska-chubasquero.jpg" loading="lazy" alt="Una persona con chubasquero turquesa hace una foto en la hierba" width="420" height="560"></button>
-      <button type="button" data-g="img/alaska-casa.jpg" style="--ar:1.333"><img src="img/t/alaska-casa.jpg" loading="lazy" alt="Una casa blanca con motos de nieve y bicicletas en el jardín" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-maleza.jpg" style="--ar:1.333"><img src="img/t/alaska-maleza.jpg" loading="lazy" alt="Vegetación espesa con líquenes colgando" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-maleza-alta.jpg" style="--ar:0.750"><img src="img/t/alaska-maleza-alta.jpg" loading="lazy" alt="Árboles cubiertos de líquenes contra el cielo blanco" width="420" height="560"></button>
-      <button type="button" data-g="img/alaska-totem-detalle.jpg" style="--ar:1.333"><img src="img/t/alaska-totem-detalle.jpg" loading="lazy" alt="Detalle de unos tótems pintados tumbados en el suelo" width="560" height="420"></button>
-      <button type="button" data-g="img/alaska-totems.jpg" style="--ar:1.333"><img src="img/t/alaska-totems.jpg" loading="lazy" alt="Tótems pintados y gastados, tumbados en el suelo" width="560" height="420"></button>
+      <button type="button" style="--ar:0.705"><img src="img/alaska-laurianne.jpg" loading="lazy" alt="Un hombre limpia pescado en el muelle, junto a la proa del Laurianne" width="1100" height="1561"></button>
+      <button type="button" style="--ar:1.333"><img src="img/alaska-casa.jpg" loading="lazy" alt="Una casa blanca con motos de nieve y bicicletas en el jardín" width="1400" height="1050"></button>
+      <button type="button" style="--ar:1.502"><img src="img/alaska-baile.jpg" loading="lazy" alt="Una pareja baila bajo un foco azul" width="1400" height="932"></button>
+      <button type="button" style="--ar:1.502"><img src="img/alaska-esmoquin.jpg" loading="lazy" alt="Una pareja de etiqueta baila, vista desde arriba" width="1400" height="932"></button>
+      <button type="button" style="--ar:1.333"><img src="img/alaska-blackjack.jpg" loading="lazy" alt="Una mesa de blackjack y un hombre con camisa roja" width="1400" height="1050"></button>
+      <button type="button" style="--ar:1.333"><img src="img/alaska-tragaperras.jpg" loading="lazy" alt="Una persona juega a las tragaperras" width="1400" height="1050"></button>
+      <button type="button" style="--ar:1.333"><img src="img/alaska-camarero.jpg" loading="lazy" alt="Silueta de alguien del servicio con una bandeja, frente a la ventana" width="2400" height="1800"></button>
     </div>
   </section>
 
@@ -2008,47 +1959,43 @@ try{if(home&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList
     <img class="p" loading="lazy" src="img/lisboa-pavo.jpg" alt="Un pavo real de espaldas con la cola recogida" style="--x:928;--y:204;--w:400;--ar:0.750" width="1100" height="1467">
   </section>
 
-  <section class="f dark full gal" data-theme="dark" style="--h:788">
+  <section class="f light full gal" data-theme="light" style="--h:788;--gw:1256">
     <div class="gal-f">
-      <button type="button" data-g="img/lisboa-pajaros.jpg" style="--ar:1.333"><img src="img/t/lisboa-pajaros.jpg" loading="lazy" alt="Una bandada de pájaros sobre el río, con el puente al fondo" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-gaviota.jpg" style="--ar:0.734"><img src="img/t/lisboa-gaviota.jpg" loading="lazy" alt="Una gaviota posada en una columna y un chico delante del río" width="411" height="560"></button>
-      <button type="button" data-g="img/lisboa-tienda.jpg" style="--ar:1.333"><img src="img/t/lisboa-tienda.jpg" loading="lazy" alt="Escaparate de una tienda antigua, quemado por la luz" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-zapato1.jpg" style="--ar:1.333"><img src="img/t/lisboa-zapato1.jpg" loading="lazy" alt="Un zapato abandonado en el suelo, detrás de una valla" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-zapato2.jpg" style="--ar:1.333"><img src="img/t/lisboa-zapato2.jpg" loading="lazy" alt="El mismo zapato, más de cerca" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-pared.jpg" style="--ar:1.333"><img src="img/t/lisboa-pared.jpg" loading="lazy" alt="Pared rosa desconchada con una puerta tapiada" width="560" height="420"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-ropa.jpg" loading="lazy" alt="Ropa tendida entre dos fachadas, una amarilla y otra naranja" width="1700" height="1275"></button>
+      <button type="button" style="--ar:1.402"><img src="img/lisboa-tranvia.jpg" loading="lazy" alt="Interior de madera de un tranvía lleno de gente" width="1300" height="927"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-tren.jpg" loading="lazy" alt="Dos pasajeros sentados junto a la ventana, con el sol de cara" width="1300" height="975"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-parada.jpg" loading="lazy" alt="Dos personas esperan junto a una parada amarilla, con la foto inclinada" width="1700" height="1275"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-tienda.jpg" loading="lazy" alt="Escaparate de una tienda antigua, quemado por la luz" width="1300" height="975"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-fachada.jpg" loading="lazy" alt="Fachada rosa con puertas grises y una bicicleta apoyada en la barandilla" width="1300" height="975"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-pared.jpg" loading="lazy" alt="Pared rosa desconchada con una puerta tapiada" width="2400" height="1800"></button>
     </div>
     <div class="gal-f">
-      <button type="button" data-g="img/lisboa-escalera.jpg" style="--ar:1.333"><img src="img/t/lisboa-escalera.jpg" loading="lazy" alt="Escaleras y barandilla verde junto a casas con azulejos" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-callejon.jpg" style="--ar:1.333"><img src="img/t/lisboa-callejon.jpg" loading="lazy" alt="Un callejón visto desde arriba a través de una barandilla verde" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-patio.jpg" style="--ar:1.333"><img src="img/t/lisboa-patio.jpg" loading="lazy" alt="Dos personas sentadas en un patio empedrado, entre azulejos y puertas azules, vistas desde arriba" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-fachada.jpg" style="--ar:1.333"><img src="img/t/lisboa-fachada.jpg" loading="lazy" alt="Fachada rosa con puertas grises y una bicicleta apoyada en la barandilla" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-cuadros.jpg" style="--ar:1.573"><img src="img/t/lisboa-cuadros.jpg" loading="lazy" alt="Fachada con cuadros colgados entre las ventanas" width="560" height="356"></button>
-      <button type="button" data-g="img/lisboa-flores.jpg" style="--ar:1.333"><img src="img/t/lisboa-flores.jpg" loading="lazy" alt="Un cuadro de flores colgado en una fachada amarilla" width="560" height="420"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-patio.jpg" loading="lazy" alt="Dos personas sentadas en un patio empedrado, entre azulejos y puertas azules, vistas desde arriba" width="1700" height="1275"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-escalera.jpg" loading="lazy" alt="Escaleras y barandilla verde junto a casas con azulejos" width="1300" height="975"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-callejon.jpg" loading="lazy" alt="Un callejón visto desde arriba a través de una barandilla verde" width="1300" height="975"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-zapato1.jpg" loading="lazy" alt="Un zapato abandonado en el suelo, detrás de una valla" width="1300" height="975"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-zapato2.jpg" loading="lazy" alt="El mismo zapato, más de cerca" width="1300" height="975"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-pajaros.jpg" loading="lazy" alt="Una bandada de pájaros sobre el río, con el puente al fondo" width="1700" height="1275"></button>
+      <button type="button" style="--ar:0.734"><img src="img/lisboa-gaviota.jpg" loading="lazy" alt="Una gaviota posada en una columna y un chico delante del río" width="1100" height="1499"></button>
     </div>
     <div class="gal-f">
-      <button type="button" data-g="img/lisboa-escudo.jpg" style="--ar:1.333"><img src="img/t/lisboa-escudo.jpg" loading="lazy" alt="Escudo de piedra en un muro amarillo gastado, con la foto inclinada" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-arco.jpg" style="--ar:1.333"><img src="img/t/lisboa-arco.jpg" loading="lazy" alt="Un arco cubierto de musgo, entre árboles" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-pavo-lejos.jpg" style="--ar:1.333"><img src="img/t/lisboa-pavo-lejos.jpg" loading="lazy" alt="Un pavo real en un jardín, visto de lejos" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-pavo.jpg" style="--ar:0.750"><img src="img/t/lisboa-pavo.jpg" loading="lazy" alt="Un pavo real de espaldas con la cola recogida" width="420" height="560"></button>
-      <button type="button" data-g="img/lisboa-ropa.jpg" style="--ar:1.333"><img src="img/t/lisboa-ropa.jpg" loading="lazy" alt="Ropa tendida entre dos fachadas, una amarilla y otra naranja" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-tranvia.jpg" style="--ar:1.404"><img src="img/t/lisboa-tranvia.jpg" loading="lazy" alt="Interior de madera de un tranvía lleno de gente" width="560" height="399"></button>
+      <button type="button" style="--ar:0.750"><img src="img/lisboa-cupula.jpg" loading="lazy" alt="Una cúpula asoma por encima del toldo de un puesto" width="1100" height="1467"></button>
+      <button type="button" style="--ar:0.750"><img src="img/lisboa-central.jpg" loading="lazy" alt="Chimeneas de ladrillo a contraluz bajo un cielo de nubes" width="1100" height="1467"></button>
+      <button type="button" style="--ar:0.750"><img src="img/lisboa-claustro.jpg" loading="lazy" alt="Pináculos y arcos de piedra de un claustro" width="1100" height="1467"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-puente.jpg" loading="lazy" alt="Tres personas a la orilla del río, con el puente rojo al fondo" width="1700" height="1275"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-cana.jpg" loading="lazy" alt="Una caña de pescar sobre el río, casi blanco de luz" width="1300" height="975"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-paseo.jpg" loading="lazy" alt="Siluetas paseando junto al río, una con un carrito" width="1300" height="975"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-pescador.jpg" loading="lazy" alt="Silueta de un pescador frente al río" width="2400" height="1800"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-curva.jpg" loading="lazy" alt="Cubierta curva y blanca de un edificio junto al río" width="1300" height="975"></button>
     </div>
     <div class="gal-f">
-      <button type="button" data-g="img/lisboa-cupula.jpg" style="--ar:0.750"><img src="img/t/lisboa-cupula.jpg" loading="lazy" alt="Una cúpula asoma por encima del toldo de un puesto" width="420" height="560"></button>
-      <button type="button" data-g="img/lisboa-parada.jpg" style="--ar:1.333"><img src="img/t/lisboa-parada.jpg" loading="lazy" alt="Dos personas esperan junto a una parada amarilla, con la foto inclinada" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-tren.jpg" style="--ar:1.333"><img src="img/t/lisboa-tren.jpg" loading="lazy" alt="Dos pasajeros sentados junto a la ventana, con el sol de cara" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-rejas.jpg" style="--ar:1.333"><img src="img/t/lisboa-rejas.jpg" loading="lazy" alt="Un hombre en una escalera metálica, visto entre barrotes" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-cana.jpg" style="--ar:1.333"><img src="img/t/lisboa-cana.jpg" loading="lazy" alt="Una caña de pescar sobre el río, casi blanco de luz" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-pescador.jpg" style="--ar:1.333"><img src="img/t/lisboa-pescador.jpg" loading="lazy" alt="Silueta de un pescador frente al río" width="560" height="420"></button>
-    </div>
-    <div class="gal-f">
-      <button type="button" data-g="img/lisboa-curva.jpg" style="--ar:1.333"><img src="img/t/lisboa-curva.jpg" loading="lazy" alt="Cubierta curva y blanca de un edificio junto al río" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-viento.jpg" style="--ar:1.333"><img src="img/t/lisboa-viento.jpg" loading="lazy" alt="Una chica con el pelo al viento junto al río" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-puente.jpg" style="--ar:1.333"><img src="img/t/lisboa-puente.jpg" loading="lazy" alt="Tres personas a la orilla del río, con el puente rojo al fondo" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-paseo.jpg" style="--ar:1.333"><img src="img/t/lisboa-paseo.jpg" loading="lazy" alt="Siluetas paseando junto al río, una con un carrito" width="560" height="420"></button>
-      <button type="button" data-g="img/lisboa-central.jpg" style="--ar:0.750"><img src="img/t/lisboa-central.jpg" loading="lazy" alt="Chimeneas de ladrillo a contraluz bajo un cielo de nubes" width="420" height="560"></button>
-      <button type="button" data-g="img/lisboa-claustro.jpg" style="--ar:0.750"><img src="img/t/lisboa-claustro.jpg" loading="lazy" alt="Pináculos y arcos de piedra de un claustro" width="420" height="560"></button>
-      <button type="button" data-g="img/lisboa-banco.jpg" style="--ar:0.750"><img src="img/t/lisboa-banco.jpg" loading="lazy" alt="Dos personas sentadas en un banco de piedra bajo una fachada tallada" width="420" height="560"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-viento.jpg" loading="lazy" alt="Una chica con el pelo al viento junto al río" width="1300" height="975"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-rejas.jpg" loading="lazy" alt="Un hombre en una escalera metálica, visto entre barrotes" width="1700" height="1275"></button>
+      <button type="button" style="--ar:0.750"><img src="img/lisboa-banco.jpg" loading="lazy" alt="Dos personas sentadas en un banco de piedra bajo una fachada tallada" width="1100" height="1467"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-flores.jpg" loading="lazy" alt="Un cuadro de flores colgado en una fachada amarilla" width="1300" height="975"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-escudo.jpg" loading="lazy" alt="Escudo de piedra en un muro amarillo gastado, con la foto inclinada" width="1300" height="975"></button>
+      <button type="button" style="--ar:1.333"><img src="img/lisboa-arco.jpg" loading="lazy" alt="Un arco cubierto de musgo, entre árboles" width="1700" height="1275"></button>
+      <button type="button" style="--ar:0.750"><img src="img/lisboa-pavo.jpg" loading="lazy" alt="Un pavo real de espaldas con la cola recogida" width="1100" height="1467"></button>
     </div>
   </section>
 
@@ -2972,7 +2919,7 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
 /* visor de las fotos: se abre al pinchar una en el grid final */
 (()=>{
   const v=document.getElementById('vis'), im=v.querySelector('img'), n=v.querySelector('p'); let L=[], k=0;
-  const pon=i=>{k=(i+L.length)%L.length; im.src=L[k].dataset.g; im.alt=L[k].querySelector('img').alt; n.textContent=(k+1)+' / '+L.length;};
+  const pon=i=>{k=(i+L.length)%L.length; const o=L[k].querySelector('img'); im.src=o.currentSrc||o.src; im.alt=o.alt; n.textContent=(k+1)+' / '+L.length;};
   document.addEventListener('click',e=>{const b=e.target.closest('.gal button'); if(!b) return; L=[...b.closest('.gal').querySelectorAll('button')]; pon(L.indexOf(b)); v.showModal();});
   v.querySelector('.v-x').onclick=()=>v.close();
   v.querySelector('.v-a').onclick=()=>pon(k-1);
@@ -2982,7 +2929,6 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
   v.addEventListener('keydown',e=>{if(e.key==='ArrowRight') pon(k+1); else if(e.key==='ArrowLeft') pon(k-1);});
   v.addEventListener('close',()=>{const b=L[k]; if(b) b.focus({preventScroll:true});});
   addEventListener('hashchange',()=>{if(v.open) v.close();});
-  if('IntersectionObserver' in window){const o=new IntersectionObserver(a=>a.forEach(x=>{x.target._on=x.isIntersecting; document.documentElement.classList.toggle('gal-on',[...document.querySelectorAll('.gal')].some(g=>g._on));}),{rootMargin:'-20px 0px -94% 0px'}); document.querySelectorAll('.gal').forEach(g=>o.observe(g));}
   let x0=null; v.addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null;},{passive:true});
   v.addEventListener('touchend',e=>{if(x0===null) return; const d=e.changedTouches[0].clientX-x0; if(Math.abs(d)>50) pon(k+(d<0?1:-1)); x0=null;});
 })();
