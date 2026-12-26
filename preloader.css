@@ -3,7 +3,7 @@
 html.pl-on,html.pl-on body{overflow:hidden}
 html.pl-on body{background:#131312}
 /* mientras dura, la web queda debajo con la opacidad que marca la animación */
-html.pl-on body>*:not(#pl):not(.pl-logo){opacity:var(--plh,0)}
+html.pl-on body>*:not(#pl):not(.pl-logo){opacity:0}
 html.pl-on #logo{visibility:hidden}
 #pl{--pl-paper:#f6f5f2;--pl-spine:clamp(30px,3.2vw,52px);position:fixed;inset:0;z-index:2147483000;perspective:2200px;background:#1b1b1b;overflow:hidden}
 #pl .pl-half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden}
@@ -23,7 +23,7 @@ html.pl-on #logo{visibility:hidden}
 #pl .pl-shade{position:absolute;inset:0;background:#000;opacity:0;backface-visibility:hidden}
 #pl .pl-spine{position:absolute;top:0;bottom:0;left:50%;width:var(--pl-spine);transform:translateX(-50%);z-index:6;pointer-events:none;
   background:var(--pl-coil) center 0/100% calc(var(--pl-spine) * .82) repeat-y;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.45))}
-#pl .pl-grain{position:absolute;inset:-50%;z-index:7;pointer-events:none;opacity:.16;mix-blend-mode:multiply;
+#pl .pl-grain{position:absolute;inset:-50%;z-index:7;pointer-events:none;opacity:.0424; /* negro suave: mismo resultado que el gris en multiply, sin fusionar la pantalla entera */
   background:var(--pl-noise) 0 0/220px 220px;animation:pl-grain .5s steps(4) infinite}
 @keyframes pl-grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
 /* logo que nace en el centro bajo el cuadernillo y sube a su sitio */
@@ -42,3 +42,7 @@ html.pl-on #logo{visibility:hidden}
 #pl.pl-v .pl-spine{left:0;right:0;width:auto;top:50%;bottom:auto;height:var(--pl-spine);transform:translateY(-50%);
   background:var(--pl-coil-h) 0 center/calc(var(--pl-spine) * .82) 100% repeat-x}
 #pl.pl-v{--pl-spine:clamp(26px,7vw,40px)}
+
+/* lo que se mueve va en su propia capa para que el móvil no lo repinte en cada fotograma */
+#pl .pl-l,#pl .pl-flips,#pl .pl-spine,#pl .pl-leaf,#pl .pl-grain,.pl-logo{will-change:transform}
+#pl.pl-v .pl-grain{inset:-6%}
