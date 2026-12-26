@@ -300,8 +300,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media (min-width:821px){
   .view > .f.hero{aspect-ratio:auto;height:100vh;height:100svh}
   .view > .f.hero .plabel{top:17.5vh}
-  .view > .f.hero .hero-col{top:16.5vh;width:min(calc(var(--w) * var(--u)), calc((100svh - 23vh) * var(--ar)))}
-  .view:is([data-route="connect"],[data-route="alaska"],[data-route="lisboa"]) > .f.hero .hero-col{left:50%;top:50%;transform:translate(-50%,-50%)}
+  .view > .f.hero .hero-col{left:50%;top:50%;transform:translate(-50%,-50%);width:min(calc(var(--w) * var(--u)), calc((100svh - 23vh) * var(--ar)))}
 }
 @media (max-width:820px){
   .lead,.f > .p.lead{font-size:25px;margin-bottom:10px}
@@ -1797,6 +1796,10 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
       [...f.children].forEach(c=>{const q=c.getBoundingClientRect(); if(!q.height) return; t=Math.min(t,q.top-r.top); b=Math.max(b,q.bottom-r.top);});
       if(b<=0) return;
       let dy=Math.max(0,t/u-80), h=Math.min(r.height/u-dy, b/u-dy+64);
+      /* ninguna sección se queda corta: crece hasta la pantalla completa con el contenido centrado; «Siguiente proyecto» la completa junto con el pie */
+      const nx=f.querySelector(':scope > .next'), foot=nx&&f===current.lastElementChild?document.getElementById('contact-sec').offsetHeight:0;
+      const Hf=(innerHeight-foot)/u, ct=(b-t)/u, top=Math.max(70,innerHeight*.08)/u;
+      if(h<Hf){ h=Hf; if(t/u>=40) dy=t/u-Math.max(0,top+(Hf-top-ct)/2); }
       f.style.setProperty('--dy',dy.toFixed(1)); f.style.setProperty('--h2',h.toFixed(1));
     });
   }
