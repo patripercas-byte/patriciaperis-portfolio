@@ -763,11 +763,6 @@ try{if(home&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList
 /* en About el footer va en negro */
 :root.abr #contact-sec{background:#141414!important;color:#f2f1ee!important}
 :root.abr #contact-sec .copy{color:#f2f1ee;border-color:#f2f1ee}
-/* control del scroll en los proyectos: cada sección se encaja arriba al acercarse, y el título pequeño se aparta si choca con un texto */
-@media (min-width:821px){
-  html:not(.dk):not(.libre){scroll-snap-type:y mandatory}
-  .view:not([data-route="home"]) > *,#contact-sec{scroll-snap-align:start}
-}
 /* pop-up de contacto (se abre desde Contact en la cabecera) */
 .ct{width:min(780px, calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;overflow:auto;overscroll-behavior:contain;color:#141414;color-scheme:light;background:#f6f5f2}
 .ct::backdrop{background:rgba(10,10,10,.62)}
@@ -1828,7 +1823,7 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
     if(v.classList.contains('flipping')){ v.classList.add('ready'); fit(); onScroll();
       clearTimeout(window.__as); const hero=v.querySelector('.hero');
       if(hero&&v.dataset.mini){ let user=false; const stop=()=>{user=true;}; ['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,stop,{once:true,passive:true}));
-        window.__as=setTimeout(()=>{ if(user||n!==prepN||scrollY>40) return; const nx=hero.nextElementSibling; if(nx) window.scrollTo({top:nx.getBoundingClientRect().top+scrollY,behavior:'smooth'}); },1800); }
+        window.__as=setTimeout(()=>{ if(user||n!==prepN||scrollY>40) return; const nx=hero.nextElementSibling; if(nx) turnTo(nx.getBoundingClientRect().top+scrollY); },1800); }
       return; }
     if(mq.matches||v.dataset.route==='home'){fit();v.classList.add('ready');return;}
     v.classList.add('wait');
@@ -1840,7 +1835,7 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
       clearTimeout(window.__as); const hero=v.querySelector('.hero');
       if(hero&&v.dataset.mini){ let user=false; const stop=()=>{user=true;};
         ['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,stop,{once:true,passive:true}));
-        window.__as=setTimeout(()=>{ if(user||n!==prepN||scrollY>40) return; const nx=hero.nextElementSibling; if(nx) window.scrollTo({top:nx.getBoundingClientRect().top+scrollY,behavior:'smooth'}); },1400); }
+        window.__as=setTimeout(()=>{ if(user||n!==prepN||scrollY>40) return; const nx=hero.nextElementSibling; if(nx) turnTo(nx.getBoundingClientRect().top+scrollY); },1400); }
     });
   }
   addEventListener('resize',refit);
@@ -2241,6 +2236,40 @@ const EN_ART=["Original text by Patricia Peris based on David Sax’s ideas in <
     if(!l){ const nl=(navigator.languages&&navigator.languages[0])||navigator.language||'es'; l=/^(es|ca|gl|eu)/i.test(nl)?'es':'en'; }
     if(l==='en') set('en',false);
   })();
+  /* ---------- scroll libre con encaje suave (proyectos, escritorio) ----------
+     El scroll es el del navegador, sin límites. Solo al parar, si a la siguiente sección le falta un poco para
+     llenar la pantalla, se termina de colocar, siempre en el sentido en el que se iba. La clase «libre» en <html> lo quita. */
+  const root=document.documentElement, calm=matchMedia('(prefers-reduced-motion: reduce)');
+  const NEAR=.12, IDLE=180;
+  let raf=0, dirY=0, idle=0;
+  function halt(){ cancelAnimationFrame(raf); raf=0; }
+  function turnTo(y,ms){
+    halt();
+    const from=scrollY, to=Math.max(0,Math.min(y,root.scrollHeight-innerHeight)), t0=performance.now(), T=ms||650;
+    if(calm.matches){ window.scrollTo(0,to); return; }
+    raf=requestAnimationFrame(function step(){
+      const p=Math.min(1,(performance.now()-t0)/T), e=p<.5?4*p*p*p:1-Math.pow(2-2*p,3)/2;
+      window.scrollTo(0,from+(to-from)*e);
+      raf=p<1?requestAnimationFrame(step):0;
+    });
+  }
+  function settle(){
+    if(raf||!dirY||route==='home'||mq.matches||calm.matches||root.classList.contains('libre')||document.querySelector('dialog[open]')) return;
+    const d=dirY, near=innerHeight*NEAR, max=root.scrollHeight-innerHeight; dirY=0;
+    for(const el of current.children){
+      const r=el.getBoundingClientRect(); if(r.height<2) continue;
+      if(d*r.top>2 && d*r.top<near && r.top+scrollY<=max){ turnTo(r.top+scrollY,420); return; }
+    }
+  }
+  const wait=()=>{ clearTimeout(idle); idle=setTimeout(settle,IDLE); };
+  /* cualquier gesto de la persona manda sobre las animaciones */
+  addEventListener('wheel',e=>{
+    if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY) return;
+    if(raf) halt();
+    dirY=Math.sign(e.deltaY); wait();
+  },{passive:true});
+  addEventListener('scroll',()=>{ if(dirY&&!raf) wait(); },{passive:true});
+  ['keydown','mousedown','touchstart','hashchange'].forEach(ev=>addEventListener(ev,()=>{ halt(); dirY=0; },{passive:true}));
   addEventListener('scroll',onScroll,{passive:true});
   addEventListener('resize',()=>{layout();onScroll();});
   mq.addEventListener('change',()=>{layout();onScroll();});
